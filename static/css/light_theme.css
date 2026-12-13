@@ -1,0 +1,776 @@
+/* ==========================================================================
+   PhishGuard Full-Site Light Mode & Theme Toggle Styles
+   Loaded after page-level <style> blocks; active when body.light-mode is set.
+   ========================================================================== */
+
+/* ── Top-Right Floating Pill (Auth Entry Pages) ── */
+.theme-toggle-btn {
+    position: fixed;
+    top: 1rem;
+    right: 1.15rem;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    color: #f1f5f9;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(139, 92, 246, 0.22);
+    transition: all 0.25s ease;
+}
+.theme-toggle-btn:hover {
+    border-color: rgba(192, 132, 252, 0.85);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(168, 85, 247, 0.42);
+    transform: translateY(-1px);
+}
+
+/* ── Sidebar Bottom Toggle (Customer / Admin Dashboards) ── */
+.sidebar-theme-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.30);
+    color: #e2e8f0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+.sidebar-theme-btn:hover {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: rgba(192, 132, 252, 0.55);
+}
+
+/* ── Top Header Compact Toggle (Subpages with Top Navbar) ── */
+.nav-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 0.65rem;
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: #f1f5f9;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+.nav-theme-btn:hover {
+    border-color: rgba(192, 132, 252, 0.75);
+    background: rgba(51, 65, 85, 0.85);
+}
+
+/* ── Icon Visibility States ── */
+.icon-sun { display: inline-flex; color: #fbbf24; }
+.icon-moon { display: none; color: #6d28d9; }
+body.light-mode .icon-sun { display: none; }
+body.light-mode .icon-moon { display: inline-flex; }
+
+/* ── Light Mode Toggle Button Styles ── */
+body.light-mode .theme-toggle-btn,
+body.light-mode .nav-theme-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(124, 58, 237, 0.40);
+    color: #1e1b4b;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.14);
+}
+body.light-mode .theme-toggle-btn:hover,
+body.light-mode .nav-theme-btn:hover {
+    background: #ffffff;
+    border-color: rgba(124, 58, 237, 0.78);
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.22);
+}
+body.light-mode .sidebar-theme-btn {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(124, 58, 237, 0.32);
+    color: #1e1b4b;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
+}
+body.light-mode .sidebar-theme-btn:hover {
+    background: #ffffff;
+    border-color: rgba(124, 58, 237, 0.65);
+}
+
+/* ── Global Canvas / Background Overrides ── */
+body.light-mode,
+body.light-mode.bg-mesh {
+    background:
+        radial-gradient(ellipse at 18% 42%, rgba(139, 92, 246, 0.18) 0%, transparent 54%),
+        radial-gradient(ellipse at 78% 18%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse at 52% 94%, rgba(6, 182, 212, 0.14) 0%, transparent 52%),
+        linear-gradient(155deg, #ede9fe 0%, #e0e7ff 46%, #e0f2fe 100%) !important;
+    color: #0f172a !important;
+}
+body.light-mode .cyber-mesh {
+    background-image:
+        linear-gradient(rgba(99, 102, 241, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.10) 1px, transparent 1px) !important;
+}
+body.light-mode .orb,
+body.light-mode .bg-orb {
+    opacity: 0.20 !important;
+}
+body.light-mode .geo-shape {
+    opacity: 0.65 !important;
+    filter: drop-shadow(0 2px 10px rgba(109, 40, 217, 0.25));
+}
+body.light-mode .ocean-wave-svg {
+    opacity: 0.95 !important;
+}
+body.light-mode .ocean-wave-dots-1 {
+    stroke: #7c3aed !important;
+}
+body.light-mode .ocean-wave-dots-2 {
+    stroke: #0891b2 !important;
+}
+body.light-mode .sk-emblem-box,
+body.light-mode [style*="#1e1b4b"]:not(:has(> svg.text-indigo-400)) {
+    background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 55%, #0891b2 100%) !important;
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.35), 0 10px 28px rgba(109, 40, 217, 0.30), 0 0 40px rgba(6, 182, 212, 0.20) !important;
+}
+/* Dashboard-style soft pastel icon containers for MFA Settings, TOTP Setup, MFA Verify */
+body.light-mode [style*="#1e1b4b"]:has(> svg.text-indigo-400) {
+    background: rgba(99, 102, 241, 0.14) !important;
+    border: 1px solid rgba(99, 102, 241, 0.32) !important;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.14) !important;
+}
+body.light-mode [style*="#1e1b4b"]:has(> svg.text-indigo-400) svg {
+    color: #2563eb !important;
+}
+body.light-mode [style*="#052e16"] {
+    background: rgba(16, 185, 129, 0.14) !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14) !important;
+}
+body.light-mode [style*="#052e16"] svg.text-emerald-400 {
+    color: #059669 !important;
+}
+body.light-mode [style*="#052e16"] svg [stroke="#22c55e"],
+body.light-mode [style*="#052e16"] svg [stroke="#4ade80"] {
+    stroke: #059669 !important;
+}
+body.light-mode [style*="#052e16"] svg [fill="#22c55e"] {
+    fill: #059669 !important;
+}
+body.light-mode .hero-envelope-svg {
+    filter: drop-shadow(0 10px 24px rgba(109, 40, 217, 0.30)) !important;
+}
+body.light-mode .hero-envelope-svg ellipse[stroke="#e9d5ff"] {
+    stroke: #7c3aed !important;
+    fill: rgba(124, 58, 237, 0.20) !important;
+}
+body.light-mode .bottom-highlights-bar {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(139, 92, 246, 0.25) !important;
+    border-radius: 1rem;
+    padding: 0.85rem 0.75rem;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.10);
+}
+
+/* ── Glass Cards & Panels ── */
+@keyframes cardBreatheLight {
+    0%, 100% {
+        border-color: rgba(139, 92, 246, 0.36);
+        box-shadow: 0 22px 54px rgba(99, 102, 241, 0.15), 0 0 24px rgba(139, 92, 246, 0.20);
+    }
+    50% {
+        border-color: rgba(124, 58, 237, 0.68);
+        box-shadow: 0 24px 58px rgba(99, 102, 241, 0.22), 0 0 42px rgba(124, 58, 237, 0.36);
+    }
+}
+@keyframes cardBreatheActiveLight {
+    0%, 100% {
+        border-color: rgba(124, 58, 237, 0.56);
+        box-shadow: 0 24px 56px rgba(99, 102, 241, 0.20), 0 0 30px rgba(124, 58, 237, 0.30);
+    }
+    50% {
+        border-color: rgba(109, 40, 217, 0.85);
+        box-shadow: 0 26px 62px rgba(99, 102, 241, 0.26), 0 0 50px rgba(124, 58, 237, 0.46);
+    }
+}
+body.light-mode .glass-card,
+body.light-mode .glass-card.entrance-item {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    border-color: rgba(139, 92, 246, 0.34) !important;
+    animation: cardBreatheLight 4.5s ease-in-out infinite !important;
+}
+body.light-mode .otp-box:focus {
+    background: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22) !important;
+}
+body.light-mode .otp-box.filled {
+    background: rgba(238, 242, 255, 0.92) !important;
+    border-color: #6366f1 !important;
+    color: #0f172a !important;
+}
+body.light-mode .glass-card.card-glow-active,
+body.light-mode .glass-card:has(input:focus) {
+    animation: cardBreatheActiveLight 3.2s ease-in-out infinite !important;
+}
+body.light-mode .info-pill-card {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(139, 92, 246, 0.34) !important;
+    box-shadow: 0 10px 26px rgba(99, 102, 241, 0.14), 0 0 14px rgba(139, 92, 246, 0.12) !important;
+}
+
+/* ── Dashboards, Sidebar, Cards & Headers ── */
+body.light-mode .sidebar-bg {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(238, 242, 255, 0.48) 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-right: 1px solid rgba(139, 92, 246, 0.24) !important;
+    box-shadow: 6px 0 28px rgba(99, 102, 241, 0.10) !important;
+}
+body.light-mode .panel,
+body.light-mode .glass-panel,
+body.light-mode .glass-card,
+body.light-mode .kpi-card,
+body.light-mode .provision-panel,
+body.light-mode .stat-card,
+body.light-mode .quiz-card,
+body.light-mode .material-card,
+body.light-mode .eval-card,
+body.light-mode .academic-card,
+body.light-mode .forensic-card {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(241, 246, 255, 0.50) 55%,
+        rgba(245, 242, 255, 0.54) 100%
+    ) !important;
+    backdrop-filter: blur(12px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(170%) !important;
+    border-color: rgba(99, 102, 241, 0.24) !important;
+    box-shadow:
+        0 14px 36px rgba(79, 70, 229, 0.10),
+        0 2px 8px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+body.light-mode .panel,
+body.light-mode .glass-panel,
+body.light-mode .glass-card,
+body.light-mode .quiz-card,
+body.light-mode .eval-card,
+body.light-mode .forensic-card {
+    overflow: hidden;
+}
+body.light-mode .panel::before,
+body.light-mode .glass-panel::before,
+body.light-mode .glass-card::before,
+body.light-mode .quiz-card::before,
+body.light-mode .eval-card::before,
+body.light-mode .forensic-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1 0%, #0ea5e9 55%, #8b5cf6 100%);
+    opacity: 0.76;
+    pointer-events: none;
+}
+body.light-mode .drop-zone {
+    background: linear-gradient(
+        180deg,
+        rgba(238, 244, 255, 0.56) 0%,
+        rgba(243, 240, 255, 0.62) 100%
+    ) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border-color: rgba(99, 102, 241, 0.46) !important;
+}
+body.light-mode .drop-zone:hover,
+body.light-mode .drop-zone.drag-over {
+    background: rgba(224, 242, 254, 0.72) !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.14) !important;
+}
+body.light-mode .inspect-btn {
+    background: rgba(14, 165, 233, 0.14) !important;
+    color: #0369a1 !important;
+    border-color: rgba(2, 132, 199, 0.45) !important;
+}
+body.light-mode .inspect-btn:hover {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border-color: #0284c7 !important;
+}
+body.light-mode .kpi-card.entrance-item {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+body.light-mode .provision-panel.card-glow-active {
+    border-color: rgba(124, 58, 237, 0.55) !important;
+    box-shadow: 0 14px 36px rgba(99, 102, 241, 0.16), 0 0 28px rgba(139, 92, 246, 0.24) !important;
+}
+body.light-mode [style*="#fca5a5"] {
+    background: rgba(254, 226, 226, 0.95) !important;
+    color: #b91c1c !important;
+    border-color: rgba(239, 68, 68, 0.42) !important;
+}
+body.light-mode [style*="#a5b4fc"] {
+    background: rgba(224, 231, 255, 0.95) !important;
+    color: #3730a3 !important;
+    border-color: rgba(99, 102, 241, 0.42) !important;
+}
+body.light-mode [style*="#a78bfa"] {
+    color: #6d28d9 !important;
+}
+body.light-mode .glass-panel [class*="bg-slate-900"],
+body.light-mode .glass-panel [class*="bg-slate-950"] {
+    background-color: rgba(241, 245, 249, 0.90) !important;
+    border-color: rgba(139, 92, 246, 0.22) !important;
+}
+body.light-mode header {
+    background: rgba(255, 255, 255, 0.74) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-color: rgba(99, 102, 241, 0.20) !important;
+}
+body.light-mode .nav-item,
+body.light-mode .nav-link {
+    color: #1e293b !important;
+}
+body.light-mode .nav-item:hover,
+body.light-mode .nav-link:hover {
+    background: rgba(139, 92, 246, 0.10) !important;
+    color: #5b21b6 !important;
+}
+body.light-mode .nav-item.active,
+body.light-mode .nav-link.active {
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.16), rgba(99, 102, 241, 0.08)) !important;
+    color: #5b21b6 !important;
+    border-color: rgba(124, 58, 237, 0.35) !important;
+}
+
+/* ── Dark Surface Class Overrides (all opacity variants) ── */
+body.light-mode [class*="bg-slate-950"],
+body.light-mode [class*="bg-slate-900"],
+body.light-mode .bg-\[\#0f141f\],
+body.light-mode .bg-\[\#0b0e14\],
+body.light-mode .bg-\[\#0d1117\],
+body.light-mode .bg-\[\#0a0d24\],
+body.light-mode .bg-\[\#0c1026\],
+body.light-mode .bg-\[\#07091a\],
+body.light-mode .bg-\[\#07091c\],
+body.light-mode .bg-\[\#050610\] {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+}
+body.light-mode [class*="bg-slate-800"] {
+    background-color: rgba(241, 245, 249, 0.94) !important;
+}
+body.light-mode [class*="bg-slate-700"] {
+    background-color: rgba(226, 232, 240, 0.80) !important;
+}
+body.light-mode [class*="border-slate-800"],
+body.light-mode [class*="border-slate-700"],
+body.light-mode [class*="border-slate-600"] {
+    border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+/* ── High-Contrast Typography & Accent Colors ── */
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode .text-white {
+    color: #0f172a !important;
+}
+body.light-mode #welcome-greeting,
+body.light-mode #welcome-greeting *,
+body.light-mode #admin-greeting,
+body.light-mode #admin-greeting * {
+    color: #1e293b !important;
+}
+
+/* Keep crisp white text on solid / gradient action buttons */
+body.light-mode .btn-primary,
+body.light-mode .btn-primary *,
+body.light-mode .btn-scan,
+body.light-mode .btn-scan *,
+body.light-mode .btn-quiz,
+body.light-mode .btn-quiz *,
+body.light-mode .btn-start-quiz,
+body.light-mode .btn-start-quiz *,
+body.light-mode .btn-submit,
+body.light-mode .btn-submit *,
+body.light-mode .btn-verify,
+body.light-mode .btn-verify *,
+body.light-mode .btn-confirm,
+body.light-mode .btn-confirm *,
+body.light-mode .btn-danger,
+body.light-mode .btn-danger *,
+body.light-mode [class*="bg-gradient-to-"],
+body.light-mode [class*="bg-gradient-to-"] *,
+body.light-mode .bg-purple-600,
+body.light-mode .bg-purple-600 *,
+body.light-mode .bg-indigo-600,
+body.light-mode .bg-indigo-600 *,
+body.light-mode .bg-red-600,
+body.light-mode .bg-red-600 *,
+body.light-mode .bg-emerald-600,
+body.light-mode .bg-emerald-600 *,
+body.light-mode .bg-cyan-600,
+body.light-mode .bg-cyan-600 *,
+body.light-mode .bg-blue-600,
+body.light-mode .bg-blue-600 *,
+body.light-mode button[style*="linear-gradient"],
+body.light-mode button[style*="linear-gradient"] *,
+body.light-mode a[style*="linear-gradient"],
+body.light-mode a[style*="linear-gradient"] * {
+    color: #ffffff !important;
+}
+body.light-mode #btn-run-forensics,
+body.light-mode #btn-analyze-url {
+    background: linear-gradient(135deg, #4338ca 0%, #2563eb 55%, #0284c7 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28) !important;
+}
+body.light-mode #btn-run-forensics:hover,
+body.light-mode #btn-analyze-url:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36) !important;
+}
+body.light-mode .btn-primary.btn-dormant {
+    opacity: 0.88 !important;
+}
+
+body.light-mode .text-slate-100,
+body.light-mode .text-slate-200 {
+    color: #1e293b !important;
+}
+body.light-mode .text-slate-300,
+body.light-mode .text-slate-400,
+body.light-mode .text-slate-500,
+body.light-mode .text-slate-600,
+body.light-mode .text-slate-700,
+body.light-mode .text-slate-800 {
+    color: #334155 !important;
+}
+body.light-mode .text-purple-200,
+body.light-mode .text-purple-300,
+body.light-mode .text-purple-400 {
+    color: #6d28d9 !important;
+}
+body.light-mode .text-indigo-200,
+body.light-mode .text-indigo-300,
+body.light-mode .text-indigo-400 {
+    color: #1d4ed8 !important;
+}
+body.light-mode .text-cyan-200,
+body.light-mode .text-cyan-300,
+body.light-mode .text-cyan-400,
+body.light-mode .text-sky-300,
+body.light-mode .text-sky-400 {
+    color: #0369a1 !important;
+}
+body.light-mode .text-emerald-200,
+body.light-mode .text-emerald-300,
+body.light-mode .text-emerald-400 {
+    color: #065f46 !important;
+}
+body.light-mode .text-red-200,
+body.light-mode .text-red-300,
+body.light-mode .text-red-400,
+body.light-mode .text-rose-200,
+body.light-mode .text-rose-300,
+body.light-mode .text-rose-400 {
+    color: #991b1b !important;
+}
+body.light-mode .text-amber-200,
+body.light-mode .text-amber-300,
+body.light-mode .text-amber-400,
+body.light-mode .text-yellow-200,
+body.light-mode .text-yellow-300,
+body.light-mode .text-yellow-400 {
+    color: #92400e !important;
+}
+body.light-mode .text-blue-200,
+body.light-mode .text-blue-300,
+body.light-mode .text-blue-400 {
+    color: #1e40af !important;
+}
+
+/* ── Badges & Risk Level Pills (High Contrast) ── */
+body.light-mode .badge-high,
+body.light-mode .badge-risk-high,
+body.light-mode .badge-red,
+body.light-mode .badge-fail {
+    background: rgba(254, 226, 226, 0.96) !important;
+    color: #991b1b !important;
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+}
+body.light-mode .badge-medium,
+body.light-mode .badge-risk-medium,
+body.light-mode .badge-amber {
+    background: rgba(254, 243, 199, 0.98) !important;
+    color: #92400e !important;
+    border: 1px solid rgba(245, 158, 11, 0.50) !important;
+}
+body.light-mode .badge-low,
+body.light-mode .badge-risk-low,
+body.light-mode .badge-emerald,
+body.light-mode .badge-success,
+body.light-mode .badge-create {
+    background: rgba(209, 250, 229, 0.96) !important;
+    color: #065f46 !important;
+    border: 1px solid rgba(16, 185, 129, 0.45) !important;
+}
+body.light-mode .badge-indigo {
+    background: rgba(224, 231, 255, 0.96) !important;
+    color: #1e40af !important;
+    border: 1px solid rgba(99, 102, 241, 0.45) !important;
+}
+body.light-mode .badge-logout {
+    background: rgba(254, 243, 199, 0.98) !important;
+    color: #b45309 !important;
+    border: 1px solid rgba(245, 158, 11, 0.55) !important;
+}
+body.light-mode .badge-other {
+    background: rgba(207, 250, 254, 0.96) !important;
+    color: #0e7490 !important;
+    border: 1px solid rgba(6, 182, 212, 0.50) !important;
+}
+
+/* ── Pagination & Secondary Ghost Buttons ── */
+body.light-mode [id^="btn-"][id$="-prev"],
+body.light-mode [id^="btn-"][id$="-next"],
+body.light-mode #btn-prev-page,
+body.light-mode #btn-next-page,
+body.light-mode .btn-prev-page,
+body.light-mode .btn-next-page,
+body.light-mode #view-result-btn {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(139, 92, 246, 0.36) !important;
+    color: #1e293b !important;
+}
+body.light-mode [id^="btn-"][id$="-prev"]:disabled,
+body.light-mode [id^="btn-"][id$="-next"]:disabled,
+body.light-mode #btn-prev-page:disabled,
+body.light-mode #btn-next-page:disabled,
+body.light-mode .btn-prev-page:disabled,
+body.light-mode .btn-next-page:disabled {
+    opacity: 0.62 !important;
+    background: rgba(241, 245, 249, 0.95) !important;
+    color: #64748b !important;
+}
+
+/* ── Forms & Inputs (Presbyopia High-Contrast) ── */
+body.light-mode label,
+body.light-mode .field-label {
+    color: #0f172a !important;
+}
+body.light-mode .input-field,
+body.light-mode .otp-box,
+body.light-mode .scan-textarea,
+body.light-mode input[type="text"],
+body.light-mode input[type="email"],
+body.light-mode input[type="password"],
+body.light-mode input[type="search"],
+body.light-mode input[type="number"],
+body.light-mode textarea,
+body.light-mode select {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-width: 1.5px !important;
+    border-color: rgba(100, 116, 139, 0.50) !important;
+    color: #0f172a !important;
+}
+body.light-mode input::placeholder,
+body.light-mode textarea::placeholder {
+    color: #475569 !important;
+}
+body.light-mode [style*="rgba(148,163,184"],
+body.light-mode [style*="rgba(100,116,139"],
+body.light-mode [style*="rgba(100, 116, 139"] {
+    color: #334155 !important;
+}
+body.light-mode [id^="btn-toggle-"] {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(100, 116, 139, 0.48) !important;
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
+body.light-mode [id^="btn-toggle-"]:hover {
+    background: rgba(241, 245, 249, 1) !important;
+    border-color: rgba(71, 85, 105, 0.70) !important;
+    color: #0f172a !important;
+}
+body.light-mode button[onclick^="openEditModal"] {
+    background: rgba(224, 231, 255, 0.96) !important;
+    border-color: rgba(79, 70, 229, 0.48) !important;
+    color: #312e81 !important;
+    font-weight: 700 !important;
+}
+body.light-mode button[onclick^="openEditModal"]:hover {
+    background: rgba(199, 210, 254, 1) !important;
+    border-color: rgba(67, 56, 202, 0.70) !important;
+    color: #1e1b4b !important;
+}
+
+/* ── Flash, Quiz Stat Pills & Status Banners (all opacity variants) ── */
+body.light-mode [class*="bg-blue-950"],
+body.light-mode .bg-blue-500\/10,
+body.light-mode .bg-blue-500\/15 {
+    background-color: rgba(239, 246, 255, 0.96) !important;
+    border-color: rgba(59, 130, 246, 0.38) !important;
+}
+body.light-mode [class*="bg-red-950"],
+body.light-mode [class*="bg-rose-950"],
+body.light-mode .bg-red-500\/10,
+body.light-mode .bg-red-500\/15 {
+    background-color: rgba(254, 242, 242, 0.96) !important;
+    border-color: rgba(239, 68, 68, 0.38) !important;
+}
+body.light-mode [class*="bg-emerald-950"],
+body.light-mode .bg-emerald-500\/10,
+body.light-mode .bg-emerald-500\/15,
+body.light-mode .bg-emerald-500\/20 {
+    background-color: rgba(236, 253, 245, 0.96) !important;
+    border-color: rgba(16, 185, 129, 0.40) !important;
+}
+body.light-mode [class*="bg-amber-950"],
+body.light-mode .bg-amber-500\/10,
+body.light-mode .bg-amber-500\/15 {
+    background-color: rgba(255, 251, 235, 0.98) !important;
+    border-color: rgba(245, 158, 11, 0.42) !important;
+}
+body.light-mode [class*="bg-purple-950"],
+body.light-mode .bg-purple-500\/10,
+body.light-mode .bg-purple-500\/15,
+body.light-mode .bg-purple-500\/20 {
+    background-color: rgba(245, 243, 255, 0.96) !important;
+    border-color: rgba(139, 92, 246, 0.38) !important;
+}
+body.light-mode [class*="bg-indigo-950"],
+body.light-mode .bg-indigo-500\/10,
+body.light-mode .bg-indigo-500\/15,
+body.light-mode .bg-indigo-500\/20 {
+    background-color: rgba(238, 242, 255, 0.96) !important;
+    border-color: rgba(99, 102, 241, 0.38) !important;
+}
+body.light-mode [class*="bg-cyan-950"],
+body.light-mode .bg-cyan-500\/10,
+body.light-mode .bg-cyan-500\/15,
+body.light-mode .bg-cyan-500\/20 {
+    background-color: rgba(236, 254, 255, 0.96) !important;
+    border-color: rgba(8, 145, 178, 0.40) !important;
+}
+
+/* ── Tables ── */
+body.light-mode thead tr {
+    background-color: rgba(241, 245, 249, 0.95) !important;
+    color: #334155 !important;
+}
+body.light-mode tbody tr {
+    border-color: rgba(226, 232, 240, 0.9) !important;
+}
+body.light-mode tbody tr:hover {
+    background-color: rgba(238, 242, 255, 0.65) !important;
+}
+
+/* ── Study Guide (Awareness Materials) Light Mode Polish ── */
+body.light-mode .glass-card > .blur-3xl {
+    opacity: 0.16 !important;
+    z-index: 0;
+}
+body.light-mode .glass-card > .flex {
+    position: relative;
+    z-index: 5;
+}
+body.light-mode .btn-start-quiz {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%) !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28) !important;
+}
+body.light-mode .btn-start-quiz:hover {
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.40) !important;
+}
+body.light-mode .red-flag-badge {
+    background: rgba(254, 226, 226, 0.96) !important;
+    border-color: rgba(239, 68, 68, 0.42) !important;
+    color: #991b1b !important;
+}
+body.light-mode .safe-rule-badge {
+    background: rgba(209, 250, 229, 0.96) !important;
+    border-color: rgba(16, 185, 129, 0.42) !important;
+    color: #065f46 !important;
+}
+body.light-mode a.hover\:text-white:hover {
+    color: #0f172a !important;
+}
+
+/* ── Security Quiz (awareness/quiz.html) Light Mode Polish ── */
+body.light-mode .email-preview {
+    background: #f8fafc !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.28) !important;
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+body.light-mode .option-label {
+    background: #ffffff !important;
+    border: 1.5px solid rgba(148, 163, 184, 0.45) !important;
+}
+body.light-mode .option-label:hover {
+    background: rgba(238, 242, 255, 0.85) !important;
+    border-color: #6366f1 !important;
+}
+body.light-mode .option-label:has(.option-radio:checked) {
+    background: rgba(238, 242, 255, 0.98) !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16) !important;
+}
+body.light-mode .option-radio:checked + .option-content {
+    color: #1e1b4b !important;
+    font-weight: 600;
+}
+body.light-mode [style*="linear-gradient(135deg,#4f46e5"] {
+    color: #ffffff !important;
+}
+body.light-mode a[href*="history"] {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(139, 92, 246, 0.35) !important;
+    color: #1e293b !important;
+}
+body.light-mode .back-dash-btn {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid rgba(139, 92, 246, 0.34) !important;
+    color: #1e293b !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.09);
+}
+body.light-mode .back-dash-btn:hover {
+    background: #ffffff !important;
+    border-color: rgba(124, 58, 237, 0.65) !important;
+    color: #0f172a !important;
+}
+
+/* ── Global Readability Boost (+1.5–2px across Dark & Light Modes, mobile-safe) ── */
+html {
+    font-size: 17.5px;
+}
+@media (max-width: 640px) {
+    html {
+        font-size: 16.5px;
+    }
+}

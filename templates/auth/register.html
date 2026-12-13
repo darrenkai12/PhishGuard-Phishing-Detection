@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | PhishGuard Security Platform</title>
+    <meta name="description" content="Register a free Customer account on the PhishGuard ML-powered phishing detection and awareness platform.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: {
+                        'slide-up':   'slideUp 0.55s cubic-bezier(0.16,1,0.3,1)',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+                        'float-slow': 'floatCard 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        slideUp:   { '0%': { opacity: '0', transform: 'translateY(28px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        glowPulse: { '0%,100%': { opacity: '0.18' }, '50%': { opacity: '0.35' } },
+                        floatCard: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-6px)' } },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ---- Deep space background ---- */
+        .bg-mesh {
+            background: radial-gradient(ellipse at 22% 48%, rgba(124,58,237,0.18) 0%, transparent 55%),
+                        radial-gradient(ellipse at 78% 22%, rgba(99,102,241,0.14) 0%, transparent 50%),
+                        radial-gradient(ellipse at 55% 92%, rgba(56,189,248,0.09) 0%, transparent 50%),
+                        linear-gradient(160deg, #060812 0%, #0d1029 45%, #07091a 100%);
+        }
+
+        /* ---- Cyber mesh grid ---- */
+        .cyber-mesh {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(99,102,241,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: cyberMeshPulse 10s ease-in-out infinite;
+        }
+        @keyframes cyberMeshPulse {
+            0%, 100% { opacity: 0.65; }
+            50%       { opacity: 1; }
+        }
+
+        /* ---- GEOMETRIC STORM 2.0 (ENHANCED VISIBILITY) ---- */
+        .geo-storm {
+            position: fixed; inset: 0;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .geo-shape {
+            position: absolute; will-change: transform; opacity: 0.46;
+        }
+        .geo-shape > svg {
+            display: block;
+            will-change: transform;
+            filter: drop-shadow(0 0 12px rgba(168,85,247,0.52));
+        }
+        @keyframes gsRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes gsDrift1  { 0%{transform:translate(0,0)}    100%{transform:translate(10vw,7vh)}    }
+        @keyframes gsDrift2  { 0%{transform:translate(0,0)}    100%{transform:translate(-8vw,10vh)}  }
+        @keyframes gsDrift3  { 0%{transform:translate(0,0)}    100%{transform:translate(7vw,-9vh)}   }
+        @keyframes gsDrift4  { 0%{transform:translate(0,0)}    100%{transform:translate(-11vw,-7vh)} }
+        @keyframes gsDrift5  { 0%{transform:translate(0,0)}    100%{transform:translate(-12vw,5vh)}  }
+        @keyframes gsDrift6  { 0%{transform:translate(0,0)}    100%{transform:translate(9vw,-11vh)}  }
+        @keyframes gsDrift7  { 0%{transform:translate(0,0)}    100%{transform:translate(14vw,-5vh)}  }
+        @keyframes gsDrift8  { 0%{transform:translate(0,0)}    100%{transform:translate(-7vw,12vh)}  }
+        @keyframes gsDrift9  { 0%{transform:translate(0,0)}    100%{transform:translate(5vw,8vh)}    }
+        @keyframes gsDrift10 { 0%{transform:translate(0,0)}    100%{transform:translate(-9vw,-12vh)} }
+        @keyframes gsDrift11 { 0%{transform:translate(0,0)}    100%{transform:translate(11vw,7vh)}   }
+        @keyframes gsDrift12 { 0%{transform:translate(0,0)}    100%{transform:translate(-5vw,-10vh)} }
+        @keyframes gsDrift13 { 0%{transform:translate(0,0)}    100%{transform:translate(8vw,11vh)}   }
+
+        .gs1  { left:5%;   top:10%; animation:gsDrift1  12s linear 0s   infinite alternate; }
+        .gs2  { left:39%;  top:7%;  animation:gsDrift2  11s linear -3s  infinite alternate; }
+        .gs3  { left:46%;  top:26%; animation:gsDrift3  14s linear -6s  infinite alternate; }
+        .gs4  { left:52%;  top:76%; animation:gsDrift4  16s linear -2s  infinite alternate; }
+        .gs5  { left:92%;  top:42%; animation:gsDrift5  18s linear -5s  infinite alternate; }
+        .gs6  { left:4%;   top:39%; animation:gsDrift6  11s linear -8s  infinite alternate; }
+        .gs7  { left:16%;  top:82%; animation:gsDrift7  13s linear -1s  infinite alternate; }
+        .gs8  { left:91%;  top:8%;  animation:gsDrift8  20s linear -7s  infinite alternate; }
+        .gs9  { left:49%;  top:53%; animation:gsDrift9  15s linear -10s infinite alternate; }
+        .gs10 { left:93%;  top:78%; animation:gsDrift10 12s linear -4s  infinite alternate; }
+        .gs11 { left:28%;  top:14%; animation:gsDrift11 17s linear -9s  infinite alternate; }
+        .gs12 { left:68%;  top:84%; animation:gsDrift12 10s linear -2s  infinite alternate; }
+        .gs13 { left:58%;  top:12%; animation:gsDrift13 19s linear -6s  infinite alternate; }
+
+        /* ---- Staggered entrance ---- */
+        .entrance-item {
+            opacity: 0;
+            animation: entranceFadeUp 0.65s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        @keyframes entranceFadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- Glassmorphism card with slow, seamless light-extension breathing (stationary) ---- */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(16, 18, 44, 0.84) 0%, rgba(10, 12, 32, 0.88) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(168, 85, 247, 0.34);
+            will-change: box-shadow, border-color;
+            animation: cardBreathe 7.5s ease-in-out infinite;
+            transition: border-color 0.6s ease;
+        }
+        @keyframes cardBreathe {
+            0%, 100% {
+                border-color: rgba(168, 85, 247, 0.34);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 24px rgba(139, 92, 246, 0.16),
+                    0 0 52px rgba(139, 92, 246, 0.08),
+                    0 0 85px rgba(99, 102, 241, 0.04),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                    inset 0 0 12px rgba(168, 85, 247, 0.05);
+            }
+            25%, 75% {
+                border-color: rgba(180, 108, 250, 0.54);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 36px rgba(155, 90, 247, 0.27),
+                    0 0 74px rgba(139, 92, 246, 0.16),
+                    0 0 110px rgba(99, 102, 241, 0.09),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+                    inset 0 0 20px rgba(168, 85, 247, 0.12);
+            }
+            50% {
+                border-color: rgba(192, 132, 252, 0.76);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 48px rgba(168, 85, 247, 0.38),
+                    0 0 92px rgba(139, 92, 246, 0.24),
+                    0 0 135px rgba(99, 102, 241, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                    inset 0 0 28px rgba(168, 85, 247, 0.18);
+            }
+        }
+
+        /* Card ambient glow on input focus (gradual intensified breathing, stationary) */
+        .glass-card.card-glow-active {
+            animation: cardBreatheActive 5.5s ease-in-out infinite;
+        }
+        @keyframes cardBreatheActive {
+            0%, 100% {
+                border-color: rgba(168, 85, 247, 0.52);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 32px rgba(155, 90, 247, 0.24),
+                    0 0 68px rgba(139, 92, 246, 0.14),
+                    0 0 105px rgba(99, 102, 241, 0.08),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+                    inset 0 0 16px rgba(168, 85, 247, 0.10);
+            }
+            25%, 75% {
+                border-color: rgba(192, 132, 252, 0.70);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 48px rgba(168, 85, 247, 0.36),
+                    0 0 92px rgba(139, 92, 246, 0.22),
+                    0 0 135px rgba(99, 102, 241, 0.14),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                    inset 0 0 24px rgba(168, 85, 247, 0.18);
+            }
+            50% {
+                border-color: rgba(216, 180, 254, 0.90);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.68),
+                    0 0 64px rgba(168, 85, 247, 0.48),
+                    0 0 116px rgba(139, 92, 246, 0.32),
+                    0 0 165px rgba(99, 102, 241, 0.21),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                    inset 0 0 34px rgba(168, 85, 247, 0.26);
+            }
+        }
+
+        /* ---- Central Purple Envelope & Shield Levitation ---- */
+        .envelope-float-group {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: envelopeFloat 4.2s ease-in-out infinite;
+        }
+        .shield-float-group {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: shieldFloat 4.2s ease-in-out infinite;
+            animation-delay: -0.6s;
+        }
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-9px); }
+        }
+        @keyframes shieldFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50%      { transform: translateY(-7px) scale(1.03); }
+        }
+
+        /* ---- Bottom Ocean Wave Particle Drift ---- */
+        .ocean-wave-dots-1 { animation: waveDotsFlow 14s linear infinite; }
+        .ocean-wave-dots-2 { animation: waveDotsFlowReverse 18s linear infinite; }
+        @keyframes waveDotsFlow {
+            from { stroke-dashoffset: 0; }
+            to   { stroke-dashoffset: -180; }
+        }
+        @keyframes waveDotsFlowReverse {
+            from { stroke-dashoffset: 0; }
+            to   { stroke-dashoffset: 180; }
+        }
+
+        /* ---- Left illustration floating mini-cards ---- */
+        .info-pill-card {
+            background: rgba(15, 19, 46, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(139, 92, 246, 0.32);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(139, 92, 246, 0.14);
+        }
+
+        /* ---- Floating ambient orbs ---- */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(95px);
+            pointer-events: none;
+            animation: floatOrb 9s ease-in-out infinite;
+        }
+        @keyframes floatOrb {
+            0%,100% { transform: translateY(0px) scale(1); }
+            50%      { transform: translateY(-22px) scale(1.04); }
+        }
+
+        /* ---- Input fields & feedback ---- */
+        .input-field {
+            background: rgba(20, 25, 52, 0.72);
+            border: 1px solid rgba(100, 116, 139, 0.45);
+            color: #f1f5f9;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.25s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            background: rgba(25, 30, 62, 0.85);
+            box-shadow: 0 0 0 3px rgba(139,92,246,0.24), 0 0 24px rgba(139,92,246,0.14);
+        }
+        .input-field::placeholder { color: rgba(148,163,184,0.65); }
+        .input-field.field-valid {
+            border-color: rgba(52, 211, 153, 0.65);
+            box-shadow: 0 0 0 2px rgba(16,185,129,0.15), 0 0 14px rgba(16,185,129,0.1);
+        }
+        .input-field.field-invalid {
+            border-color: rgba(251, 191, 36, 0.6);
+            box-shadow: 0 0 0 2px rgba(251,191,36,0.13), 0 0 12px rgba(251,191,36,0.08);
+        }
+        .input-field.field-valid:focus {
+            border-color: #34d399;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.22), 0 0 22px rgba(16,185,129,0.12);
+        }
+        .input-field.field-invalid:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251,191,36,0.2), 0 0 18px rgba(251,191,36,0.1);
+        }
+
+        .input-wrap { position: relative; }
+        .input-icon {
+            position: absolute; top: 50%; left: 14px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .input-padded { padding-left: 2.6rem; }
+
+        .eye-btn {
+            position: absolute; top: 50%; right: 13px;
+            transform: translateY(-50%);
+            color: rgba(148,163,184,0.75);
+            transition: color 0.2s;
+            cursor: pointer; background: none; border: none; padding: 0;
+        }
+        .eye-btn:hover { color: #c4b5fd; }
+
+        /* ---- Password strength bar ---- */
+        .strength-seg { height: 4px; border-radius: 2px; transition: background 0.3s ease; }
+
+        /* ---- Label ---- */
+        .field-label {
+            display: block; font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: #e2e8f0; margin-bottom: 0.4rem;
+        }
+
+        /* ---- Validation feedback text ---- */
+        .hint-err { color: #f87171; font-size: 0.8rem; margin-top: 0.35rem; font-weight: 500; }
+        .hint-ok  { color: #34d399; font-size: 0.8rem; margin-top: 0.35rem; font-weight: 500; }
+
+        /* ---- Submit button (dormant -> lit glow) ---- */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #9333ea 100%);
+            position: relative; overflow: hidden;
+            transition: transform 0.18s cubic-bezier(0.4,0,0.2,1),
+                        box-shadow 0.4s cubic-bezier(0.4,0,0.2,1),
+                        opacity 0.35s ease,
+                        filter 0.35s ease;
+        }
+        .btn-primary.btn-dormant {
+            opacity: 0.55;
+            filter: grayscale(0.45);
+            pointer-events: none;
+            box-shadow: 0 6px 20px rgba(124,58,237,0.22);
+            cursor: not-allowed;
+        }
+        .btn-primary.btn-lit {
+            opacity: 1;
+            filter: none;
+            pointer-events: auto;
+            cursor: pointer;
+            box-shadow: 0 0 24px rgba(168,85,247,0.48), 0 8px 30px rgba(99,102,241,0.42);
+            animation: btnGlowPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes btnGlowPulse {
+            0%,100% { box-shadow: 0 0 20px rgba(168,85,247,0.45), 0 8px 28px rgba(99,102,241,0.38); }
+            50%      { box-shadow: 0 0 40px rgba(168,85,247,0.75), 0 10px 38px rgba(99,102,241,0.58); }
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute; top: -50%; left: -65%;
+            width: 40%; height: 200%;
+            background: rgba(255,255,255,0.16);
+            transform: skewX(-20deg);
+            transition: left 0.45s ease;
+        }
+        .btn-primary.btn-lit:hover::before { left: 125%; }
+        .btn-primary.btn-lit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(168,85,247,0.8), 0 12px 42px rgba(99,102,241,0.62);
+        }
+        .btn-primary.btn-lit:active {
+            transform: scale(0.97) translateY(0);
+            box-shadow: 0 0 18px rgba(168,85,247,0.4), 0 2px 12px rgba(99,102,241,0.3);
+        }
+
+        /* ---- Ripple span ---- */
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: rippleExpand 0.65s cubic-bezier(0.4,0,0.2,1) forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleExpand {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ---- Neon-green registration success toast ---- */
+        #register-success-toast {
+            position: fixed;
+            top: -120px;
+            right: 24px;
+            z-index: 9999;
+            max-width: 420px;
+            padding: 16px 22px;
+            border-radius: 14px;
+            background: rgba(6, 20, 16, 0.96);
+            border: 1.5px solid #10b981;
+            box-shadow: 0 0 28px rgba(16,185,129,0.45), 0 8px 32px rgba(0,0,0,0.55);
+            color: #34d399;
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: top 0.55s cubic-bezier(0.16,1,0.3,1);
+            backdrop-filter: blur(20px);
+            animation: neonBorderPulse 2s ease-in-out infinite;
+        }
+        @keyframes neonBorderPulse {
+            0%,100% { box-shadow: 0 0 28px rgba(16,185,129,0.45), 0 8px 32px rgba(0,0,0,0.55); }
+            50%      { box-shadow: 0 0 48px rgba(16,185,129,0.75), 0 8px 40px rgba(0,0,0,0.6); }
+        }
+        #register-success-toast.visible { top: 24px; }
+
+        /* ---- Blueprint deploy overlay (System Handshake) ---- */
+        #blueprint-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            display: none;
+            background-image:
+                linear-gradient(rgba(16,185,129,0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16,185,129,0.10) 1px, transparent 1px),
+                linear-gradient(rgba(99,102,241,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.08) 1px, transparent 1px);
+            background-size: 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+        }
+        #blueprint-overlay.handshake-active {
+            display: block;
+            animation: blueprintFade 1.6s cubic-bezier(0.4,0,0.2,1) forwards;
+        }
+        #blueprint-overlay.handshake-active::before {
+            content: 'ACCESS GRANTED';
+            position: absolute;
+            left: 0; right: 0; top: -60px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', monospace;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            color: #10b981;
+            text-shadow: 0 0 18px rgba(16,185,129,0.9), 0 0 40px rgba(16,185,129,0.5);
+            background: linear-gradient(180deg, transparent 0%, rgba(16,185,129,0.12) 40%, rgba(16,185,129,0.18) 60%, transparent 100%);
+            border-top: 1.5px solid rgba(16,185,129,0.6);
+            border-bottom: 1.5px solid rgba(16,185,129,0.6);
+            animation: accessScanLine 1.0s ease-in-out infinite;
+        }
+        @keyframes accessScanLine {
+            0%   { top: -60px; opacity: 0; }
+            5%   { opacity: 1; }
+            95%  { opacity: 0.9; }
+            100% { top: 100%; opacity: 0; }
+        }
+        #blueprint-overlay.handshake-active::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.8), rgba(139,92,246,0.8), transparent);
+            animation: scanLineSweep 0.7s ease-in-out infinite;
+        }
+        @keyframes scanLineSweep {
+            0%   { top: -2px; }
+            100% { top: 100%; }
+        }
+        @keyframes blueprintFade {
+            0%   { opacity: 0; }
+            6%   { opacity: 1; }
+            75%  { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        /* ---- Success particle bloom ---- */
+        .toast-bloom {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            animation: bloomBurst 0.7s cubic-bezier(0.2,0.8,0.4,1) forwards;
+        }
+        @keyframes bloomBurst {
+            0%   { transform: scale(0); opacity: 0.9; }
+            60%  { opacity: 0.5; }
+            100% { transform: scale(6); opacity: 0; }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh w-screen min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden overflow-x-hidden font-sans flex items-center justify-center relative">
+
+    <!-- Cyber mesh grid -->
+    <div class="cyber-mesh" aria-hidden="true"></div>
+
+    <!-- Top-right Light / Dark Mode toggle -->
+    <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Toggle Dark / Light Mode">
+        <span class="icon-sun" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+        </span>
+        <span class="icon-moon" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </span>
+        <span id="theme-toggle-label">Light Mode</span>
+    </button>
+
+    <!-- Blueprint deploy overlay (shown on successful registration) -->
+    <div id="blueprint-overlay" aria-hidden="true"></div>
+
+    <!-- GEOMETRIC STORM 2.0: 13 neon wireframe shapes spanning full screen -->
+    <div class="geo-storm" aria-hidden="true">
+        <div class="geo-shape gs1"><svg width="78" height="78" viewBox="0 0 80 80" fill="none" style="animation:gsRotate 9s linear infinite;"><rect x="2" y="2" width="76" height="76" rx="8" stroke="#c084fc" stroke-width="2.1" fill="rgba(168,85,247,0.04)"/></svg></div>
+        <div class="geo-shape gs2"><svg width="68" height="68" viewBox="0 0 70 70" fill="none" style="animation:gsRotate 7s linear infinite;"><polygon points="35,2 2,68 68,68" stroke="#34d399" stroke-width="2.2" fill="rgba(52,211,153,0.04)" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs3"><svg width="96" height="96" viewBox="0 0 90 90" fill="none" style="animation:gsRotate 11s linear infinite;"><polygon points="84,22 84,68 45,88 6,68 6,22 45,2" stroke="#a855f7" stroke-width="2.0" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs4"><svg width="110" height="110" viewBox="0 0 120 120" fill="none" style="animation:gsRotate 13s linear infinite;"><rect x="2" y="2" width="116" height="116" rx="10" stroke="#38bdf8" stroke-width="2.0" fill="rgba(56,189,248,0.04)"/></svg></div>
+        <div class="geo-shape gs5"><svg width="94" height="94" viewBox="0 0 100 100" fill="none" style="animation:gsRotate 8s linear infinite;"><polygon points="50,2 2,98 98,98" stroke="#c084fc" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs6"><svg width="76" height="76" viewBox="0 0 75 75" fill="none" style="animation:gsRotate 10s linear infinite;"><polygon points="37,2 73,28 59,72 15,72 2,28" stroke="#10b981" stroke-width="2.1" fill="rgba(52,211,153,0.04)" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs7"><svg width="62" height="62" viewBox="0 0 60 60" fill="none" style="animation:gsRotate 6s linear infinite;"><rect x="2" y="2" width="56" height="56" rx="6" stroke="#c084fc" stroke-width="2.1"/></svg></div>
+        <div class="geo-shape gs8"><svg width="84" height="84" viewBox="0 0 90 90" fill="none" style="animation:gsRotate 12s linear infinite;"><polygon points="84,22 84,68 45,88 6,68 6,22 45,2" stroke="#818cf8" stroke-width="2.1" fill="rgba(129,140,248,0.04)" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs9"><svg width="58" height="58" viewBox="0 0 60 60" fill="none" style="animation:gsRotate 9s linear infinite;"><rect x="2" y="2" width="56" height="56" rx="8" stroke="#38bdf8" stroke-width="2.0" fill="rgba(56,189,248,0.04)"/></svg></div>
+        <div class="geo-shape gs10"><svg width="64" height="64" viewBox="0 0 65 65" fill="none" style="animation:gsRotate 10s linear infinite;"><polygon points="60,17 60,48 32,63 4,48 4,17 32,2" stroke="#34d399" stroke-width="2.1" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs11"><svg width="54" height="54" viewBox="0 0 65 65" fill="none" style="animation:gsRotate 7s linear infinite;"><polygon points="32,2 2,63 63,63" stroke="#a855f7" stroke-width="2.0" fill="rgba(168,85,247,0.04)" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs12"><svg width="74" height="74" viewBox="0 0 80 80" fill="none" style="animation:gsRotate 11s linear infinite;"><polygon points="75,20 75,60 40,78 5,60 5,20 40,2" stroke="#34d399" stroke-width="2.0" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs13"><svg width="115" height="115" viewBox="0 0 120 120" fill="none" style="animation:gsRotate 14s linear infinite;"><rect x="2" y="2" width="116" height="116" rx="10" stroke="#818cf8" stroke-width="2.0" fill="rgba(168,85,247,0.04)"/></svg></div>
+    </div>
+
+    <!-- Ambient glowing orbs -->
+    <div class="orb animate-glow-pulse" style="width:520px;height:520px;background:radial-gradient(circle,rgba(124,58,237,0.85),transparent);top:-14%;left:-8%;z-index:1;"></div>
+    <div class="orb animate-glow-pulse" style="width:440px;height:440px;background:radial-gradient(circle,rgba(99,102,241,0.85),transparent);bottom:-15%;right:-6%;animation-delay:-4.5s;z-index:1;"></div>
+    <div class="orb animate-glow-pulse" style="width:300px;height:300px;background:radial-gradient(circle,rgba(56,189,248,0.65),transparent);bottom:4%;left:32%;animation-delay:-2s;z-index:1;"></div>
+
+    <!-- Expanded Glowing Particle Ocean Waves along the bottom edge -->
+    <svg class="pointer-events-none fixed bottom-0 inset-x-0 w-full h-48 sm:h-56 xl:h-64 z-[1] opacity-85" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="wave-grad-r" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.9"/>
+                <stop offset="35%" stop-color="#6366f1" stop-opacity="0.88"/>
+                <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="wave-fill-r" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.18"/>
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.11"/>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0.18"/>
+            </linearGradient>
+            <filter id="wave-glow-r" x="-10%" y="-20%" width="120%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+        </defs>
+        <path d="M0,105 C260,55 520,210 780,150 C1040,90 1260,205 1440,120 L1440,260 L0,260 Z" fill="url(#wave-fill-r)">
+            <animate attributeName="d"
+                     values="M0,105 C260,55 520,210 780,150 C1040,90 1260,205 1440,120 L1440,260 L0,260 Z;
+                             M0,132 C260,185 520,78 780,162 C1040,192 1260,92 1440,145 L1440,260 L0,260 Z;
+                             M0,105 C260,55 520,210 780,150 C1040,90 1260,205 1440,120 L1440,260 L0,260 Z"
+                     dur="9.5s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+        </path>
+        <g filter="url(#wave-glow-r)" fill="none" stroke="url(#wave-grad-r)" stroke-linecap="round">
+            <path class="ocean-wave-dots-1" d="M0,78 C240,35 480,185 740,125 C1000,65 1220,175 1440,95" stroke-width="2" stroke-dasharray="1.5 8.5" opacity="0.88">
+                <animate attributeName="d"
+                         values="M0,78 C240,35 480,185 740,125 C1000,65 1220,175 1440,95;
+                                 M0,106 C240,168 480,62 740,138 C1000,178 1220,70 1440,120;
+                                 M0,78 C240,35 480,185 740,125 C1000,65 1220,175 1440,95"
+                         dur="8.5s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-2" d="M0,102 C250,55 490,200 760,145 C1020,90 1240,192 1440,118" stroke-width="1.9" stroke-dasharray="1.5 10.5" opacity="0.85">
+                <animate attributeName="d"
+                         values="M0,102 C250,55 490,200 760,145 C1020,90 1240,192 1440,118;
+                                 M0,128 C250,184 490,82 760,156 C1020,194 1240,92 1440,140;
+                                 M0,102 C250,55 490,200 760,145 C1020,90 1240,192 1440,118"
+                         dur="9.4s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-1" d="M0,126 C265,80 510,215 775,165 C1035,115 1255,208 1440,142" stroke-width="1.8" stroke-dasharray="1.5 8.5" opacity="0.78">
+                <animate attributeName="d"
+                         values="M0,126 C265,80 510,215 775,165 C1035,115 1255,208 1440,142;
+                                 M0,150 C265,198 510,104 775,175 C1035,208 1255,116 1440,162;
+                                 M0,126 C265,80 510,215 775,165 C1035,115 1255,208 1440,142"
+                         dur="10.2s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-2" d="M0,152 C280,106 530,228 795,184 C1055,140 1270,224 1440,166" stroke-width="1.7" stroke-dasharray="1.5 10.5" opacity="0.70">
+                <animate attributeName="d"
+                         values="M0,152 C280,106 530,228 795,184 C1055,140 1270,224 1440,166;
+                                 M0,172 C280,214 530,128 795,192 C1055,222 1270,138 1440,184;
+                                 M0,152 C280,106 530,228 795,184 C1055,140 1270,224 1440,166"
+                         dur="11s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-1" d="M0,178 C295,134 550,240 815,202 C1075,162 1285,238 1440,190" stroke-width="1.6" stroke-dasharray="1.5 13.5" opacity="0.60">
+                <animate attributeName="d"
+                         values="M0,178 C295,134 550,240 815,202 C1075,162 1285,238 1440,190;
+                                 M0,194 C295,228 550,152 815,210 C1075,234 1285,162 1440,204;
+                                 M0,178 C295,134 550,240 815,202 C1075,162 1285,238 1440,190"
+                         dur="11.8s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-2" d="M0,204 C310,164 570,250 835,220 C1095,188 1300,248 1440,214" stroke-width="1.4" stroke-dasharray="1.5 13.5" opacity="0.48">
+                <animate attributeName="d"
+                         values="M0,204 C310,164 570,250 835,220 C1095,188 1300,248 1440,214;
+                                 M0,218 C310,242 570,178 835,226 C1095,244 1300,186 1440,224;
+                                 M0,204 C310,164 570,250 835,220 C1095,188 1300,248 1440,214"
+                         dur="12.5s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-1" d="M0,140 C210,205 450,72 720,155 C990,225 1210,82 1440,160" stroke-width="1.7" stroke-dasharray="1.5 10.5" opacity="0.68">
+                <animate attributeName="d"
+                         values="M0,140 C210,205 450,72 720,155 C990,225 1210,82 1440,160;
+                                 M0,162 C210,95 450,198 720,138 C990,98 1210,202 1440,134;
+                                 M0,140 C210,205 450,72 720,155 C990,225 1210,82 1440,160"
+                         dur="8.2s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+            <path class="ocean-wave-dots-2" d="M0,172 C230,225 470,104 735,182 C1005,242 1225,112 1440,186" stroke-width="1.5" stroke-dasharray="1.5 13.5" opacity="0.54">
+                <animate attributeName="d"
+                         values="M0,172 C230,225 470,104 735,182 C1005,242 1225,112 1440,186;
+                                 M0,190 C230,124 470,220 735,164 C1005,126 1225,222 1440,162;
+                                 M0,172 C230,225 470,104 735,182 C1005,242 1225,112 1440,186"
+                         dur="9.2s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" repeatCount="indefinite"/>
+            </path>
+        </g>
+    </svg>
+
+    <!-- ============================================================
+         FULL-SCREEN SPLIT CONTAINER (100vw x 100dvh)
+    ============================================================ -->
+    <main class="w-full max-w-[1440px] h-full mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 py-4 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10 z-10">
+
+        <!-- ========================================================
+             LEFT SECTION (~53%): Unified Branding & Visual Showcase
+        ======================================================== -->
+        <section class="w-full lg:w-[53%] flex flex-col items-center text-center justify-center entrance-item" style="animation-delay: 0.04s;">
+
+            <!-- 1. Original PhishGuard S·K Emblem -->
+            <div class="relative inline-flex items-center justify-center">
+                <div class="absolute w-20 h-20 rounded-full animate-pulse-slow opacity-20"
+                     style="background: radial-gradient(circle, rgba(168,85,247,0.65), transparent);"></div>
+                <div class="relative flex items-center justify-center w-[60px] h-[60px] xl:w-16 xl:h-16 rounded-2xl"
+                     style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1e1b4b 100%);
+                            box-shadow: 0 0 0 1px rgba(168,85,247,0.45), 0 0 36px rgba(139,92,246,0.45), 0 0 72px rgba(99,102,241,0.22);">
+                    <svg width="44" height="44" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         aria-label="PhishGuard Security Emblem" role="img">
+                        <defs>
+                            <filter id="osk-glow-r" x="-25%" y="-25%" width="150%" height="150%">
+                                <feGaussianBlur stdDeviation="1.6" result="b"/>
+                                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <g filter="url(#osk-glow-r)">
+                            <circle cx="26" cy="26" r="18" stroke="rgba(139,92,246,0.28)" stroke-width="1.2" fill="none"/>
+                            <circle cx="26" cy="26" r="13.5" stroke="rgba(167,139,250,0.18)" stroke-width="0.7" fill="none"/>
+                            <g>
+                                <circle cx="26" cy="26" r="18" stroke="#a78bfa" stroke-width="1.8" fill="none" stroke-dasharray="72 41" stroke-linecap="round"/>
+                                <animateTransform attributeName="transform" type="rotate" from="-90 26 26" to="270 26 26" dur="4s" repeatCount="indefinite"/>
+                            </g>
+                            <line x1="26" y1="9.5" x2="26" y2="13" stroke="#7c3aed" stroke-width="1" stroke-linecap="round"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/></line>
+                            <line x1="26" y1="39" x2="26" y2="42.5" stroke="#7c3aed" stroke-width="1" stroke-linecap="round"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" begin="0.7s" repeatCount="indefinite"/></line>
+                            <line x1="9.5" y1="26" x2="13" y2="26" stroke="#7c3aed" stroke-width="1" stroke-linecap="round"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" begin="1.4s" repeatCount="indefinite"/></line>
+                            <line x1="39" y1="26" x2="42.5" y2="26" stroke="#7c3aed" stroke-width="1" stroke-linecap="round"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" begin="2.1s" repeatCount="indefinite"/></line>
+                            <circle cx="26" cy="26" r="2.2" fill="#8b5cf6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/></circle>
+                            <path d="M 18.5 19.5 C 13.5 19.5 13 22.5 17.5 24.5 C 22 26.5 22.5 29.5 17.5 30.5" stroke="#a78bfa" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                            <line x1="33.5" y1="19" x2="33.5" y2="33" stroke="#c4b5fd" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M 33.5 25.5 L 38.5 19.5" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            <path d="M 33.5 25.5 L 38.5 32.5" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 2. Brand Name & Subtitle -->
+            <h1 class="text-3xl sm:text-4xl xl:text-[2.6rem] font-extrabold text-white tracking-tight mt-2.5">PhishGuard</h1>
+            <p class="text-slate-200 text-base xl:text-lg mt-1 font-medium">ML-Powered Phishing Detection &amp; Awareness Platform</p>
+            <div class="w-14 h-1 rounded-full bg-gradient-to-r from-indigo-500 via-purple-400 to-indigo-500 mx-auto mt-2 shadow-[0_0_12px_rgba(168,85,247,0.7)]"></div>
+
+            <!-- 3. Product Introduction Text -->
+            <p class="text-slate-200 text-sm sm:text-base xl:text-[17px] max-w-xl mx-auto mt-2.5 leading-relaxed">
+                Detect, analyze and mitigate phishing threats with Machine Learning to keep your email environment secure.
+            </p>
+
+            <!-- 4. Central Cybersecurity Illustration + 3 Floating Information Cards -->
+            <div class="relative w-full max-w-[580px] xl:max-w-[620px] h-[195px] sm:h-[210px] xl:h-[220px] my-2 flex items-center justify-center">
+                <div class="absolute w-52 h-52 rounded-full pointer-events-none"
+                     style="background: radial-gradient(circle, rgba(139,92,246,0.28) 0%, rgba(99,102,241,0.08) 48%, transparent 72%); filter: blur(18px);"></div>
+
+                <svg class="w-52 h-40 xl:w-56 xl:h-44 relative z-10 drop-shadow-[0_0_24px_rgba(168,85,247,0.5)]" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="env-body-grad-r" x1="40" y1="30" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#312e81" stop-opacity="0.72"/>
+                            <stop offset="50%" stop-color="#5b21b6" stop-opacity="0.58"/>
+                            <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.82"/>
+                        </linearGradient>
+                        <linearGradient id="env-stroke-grad-r" x1="40" y1="30" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#e9d5ff"/>
+                            <stop offset="50%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                        <linearGradient id="shield-fill-grad-r" x1="150" y1="90" x2="210" y2="165" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                        <linearGradient id="ring-glow-grad-r" x1="30" y1="165" x2="230" y2="165" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.15"/>
+                            <stop offset="50%" stop-color="#c084fc" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="130" cy="166" rx="46" ry="8.5" fill="rgba(168,85,247,0.22)" stroke="#e9d5ff" stroke-width="1.4">
+                        <animate attributeName="rx" values="44;50;44" dur="3.2s" repeatCount="indefinite"/>
+                        <animate attributeName="ry" values="8;10;8" dur="3.2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.7;1;0.7" dur="3.2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse cx="130" cy="166" rx="68" ry="13.5" fill="none" stroke="#a855f7" stroke-width="1.8" opacity="0.72">
+                        <animate attributeName="opacity" values="0.45;0.85;0.45" dur="3.2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse cx="130" cy="166" rx="34" ry="6" fill="none" stroke="url(#ring-glow-grad-r)" stroke-width="2.2" opacity="0">
+                        <animate attributeName="rx" values="34;106" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+                        <animate attributeName="ry" values="6;24" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0;0.85;0.4;0" keyTimes="0;0.18;0.65;1" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+                        <animate attributeName="stroke-width" values="2.2;1.2;0.4" dur="3.6s" begin="0s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse cx="130" cy="166" rx="34" ry="6" fill="none" stroke="#c084fc" stroke-width="2" opacity="0">
+                        <animate attributeName="rx" values="34;106" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+                        <animate attributeName="ry" values="6;24" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0;0.85;0.4;0" keyTimes="0;0.18;0.65;1" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+                        <animate attributeName="stroke-width" values="2.2;1.2;0.4" dur="3.6s" begin="1.2s" repeatCount="indefinite"/>
+                    </ellipse>
+                    <ellipse cx="130" cy="166" rx="34" ry="6" fill="none" stroke="url(#ring-glow-grad-r)" stroke-width="2" opacity="0">
+                        <animate attributeName="rx" values="34;106" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+                        <animate attributeName="ry" values="6;24" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0;0.85;0.4;0" keyTimes="0;0.18;0.65;1" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+                        <animate attributeName="stroke-width" values="2.2;1.2;0.4" dur="3.6s" begin="2.4s" repeatCount="indefinite"/>
+                    </ellipse>
+
+                    <g class="envelope-float-group">
+                        <g transform="rotate(-7 125 90)">
+                            <rect x="46" y="42" width="154" height="100" rx="14" fill="url(#env-body-grad-r)" stroke="url(#env-stroke-grad-r)" stroke-width="2.4"/>
+                            <path d="M52 50 L123 102 L194 50" stroke="#d8b4fe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(139,92,246,0.12)"/>
+                            <path d="M52 135 L98 92" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+                            <path d="M194 135 L148 92" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+                        </g>
+                    </g>
+
+                    <g class="shield-float-group">
+                        <g transform="translate(152, 86)">
+                            <path d="M30 2 L56 12 V34 C56 51 44 65 30 72 C16 65 4 51 4 34 V12 L30 2 Z"
+                                  fill="url(#shield-fill-grad-r)" stroke="#f3e8ff" stroke-width="2.2"/>
+                            <path d="M30 8 L50 16 V33 C50 47 40 58 30 64 C20 58 10 47 10 33 V16 L30 8 Z"
+                                  fill="rgba(30,27,75,0.45)"/>
+                            <path d="M20 35 L27 42 L41 27" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Floating Card 1 -->
+                <div class="info-pill-card rounded-xl px-3.5 py-2.5 xl:px-4 xl:py-3 flex items-center gap-3 text-left absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 z-20 animate-float-slow">
+                    <div class="w-9 h-9 xl:w-10 xl:h-10 rounded-lg bg-purple-500/20 border border-purple-400/35 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-white text-sm xl:text-base font-bold leading-tight">ML Classification</p>
+                        <p class="text-slate-200 text-xs xl:text-sm font-medium leading-tight mt-0.5">SVM · RF · TF-IDF</p>
+                    </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="info-pill-card rounded-xl px-3.5 py-2.5 xl:px-4 xl:py-3 flex items-center gap-3 text-left absolute right-0 sm:right-1 top-1 z-20 animate-float-slow" style="animation-delay: -1.6s;">
+                    <div class="w-9 h-9 xl:w-10 xl:h-10 rounded-lg bg-indigo-500/20 border border-indigo-400/35 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-white text-sm xl:text-base font-bold leading-tight">Risk Scoring</p>
+                        <p class="text-slate-200 text-xs xl:text-sm font-medium leading-tight mt-0.5">Low · Medium · High</p>
+                    </div>
+                </div>
+
+                <!-- Floating Card 3 -->
+                <div class="info-pill-card rounded-xl px-3.5 py-2.5 xl:px-4 xl:py-3 flex items-center gap-3 text-left absolute right-0 sm:right-1 bottom-2 z-20 animate-float-slow" style="animation-delay: -3.2s;">
+                    <div class="w-9 h-9 xl:w-10 xl:h-10 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-white text-sm xl:text-base font-bold leading-tight">Secure Access</p>
+                        <p class="text-slate-200 text-xs xl:text-sm font-medium leading-tight mt-0.5">OTP MFA &amp; RBAC</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Bottom Feature Highlights -->
+            <div class="bottom-highlights-bar grid grid-cols-3 w-full max-w-xl pt-3 border-t border-slate-800/45 mt-1">
+                <div class="flex flex-col items-center px-2">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-purple-500/15 border border-purple-400/30 flex items-center justify-center mb-2 shadow-[0_0_12px_rgba(168,85,247,0.2)]">
+                        <svg class="w-5 h-5 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <p class="text-white text-base xl:text-lg font-bold">Detect</p>
+                    <p class="text-slate-200 text-xs sm:text-sm font-medium mt-1">ML &amp; Heuristic Scan</p>
+                </div>
+
+                <div class="flex flex-col items-center px-2 border-x border-slate-700/45">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center mb-2 shadow-[0_0_12px_rgba(6,182,212,0.22)]">
+                        <svg class="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <p class="text-white text-base xl:text-lg font-bold">Educate</p>
+                    <p class="text-slate-200 text-xs sm:text-sm font-medium mt-1">Awareness &amp; Quiz</p>
+                </div>
+
+                <div class="flex flex-col items-center px-2">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-full bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mb-2 shadow-[0_0_12px_rgba(99,102,241,0.2)]">
+                        <svg class="w-5 h-5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <p class="text-white text-base xl:text-lg font-bold">Monitor</p>
+                    <p class="text-slate-200 text-xs sm:text-sm font-medium mt-1">Analytics &amp; Reports</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             RIGHT SECTION (~47%): Large Glassmorphic Registration Card
+        ======================================================== -->
+        <section class="w-full lg:w-[47%] flex items-center justify-center lg:pr-10 xl:pr-14 entrance-item" style="animation-delay: 0.12s;">
+            <div class="glass-card rounded-3xl px-6 py-4 sm:px-8 sm:py-5 w-full max-w-[500px] xl:max-w-[520px] shadow-2xl" id="register-card">
+
+                <!-- Card Header -->
+                <div>
+                    <h2 class="text-2xl sm:text-[1.65rem] font-extrabold text-white tracking-tight">Create Account</h2>
+                    <p class="text-slate-200 text-sm sm:text-base mt-0.5">Register a free Customer account on PhishGuard</p>
+                    <div class="w-12 h-1 rounded-full bg-purple-500 mt-2 mb-3 shadow-[0_0_10px_rgba(168,85,247,0.65)]"></div>
+                </div>
+
+                <!-- Flash messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="mb-3 px-4 py-2.5 rounded-xl text-sm font-medium flex items-start gap-2.5
+                                {% if category == 'danger' %} bg-red-950/60 border border-red-500/35 text-red-300
+                                {% elif category == 'success' %} bg-emerald-950/60 border border-emerald-500/35 text-emerald-300
+                                {% elif category == 'warning' %} bg-amber-950/60 border border-amber-500/35 text-amber-300
+                                {% else %} bg-blue-950/60 border border-blue-500/35 text-blue-300 {% endif %}">
+                                <svg class="w-4 h-4 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                </svg>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Registration form -->
+                <form method="POST" action="{{ url_for('auth.register') }}" id="register-form" novalidate>
+
+                    <!-- Full Name -->
+                    <div class="mb-2.5">
+                        <div class="flex items-baseline justify-between gap-2 mb-1">
+                            <label for="username" class="field-label !mb-0 shrink-0">Full Name</label>
+                            <span class="text-slate-300 text-xs font-medium text-right">Letters &amp; spaces only · 3–30 chars · Auto title-cased</span>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                            </span>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                minlength="3"
+                                maxlength="30"
+                                required
+                                autocomplete="name"
+                                placeholder="e.g. Jane Smith"
+                                class="input-field input-padded w-full pr-4 py-2 sm:py-2.5 rounded-xl text-sm">
+                        </div>
+                        <p id="username-err" class="hint-err hidden"></p>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="mb-2.5">
+                        <label for="email" class="field-label !mb-1">Email Address</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                                autocomplete="email"
+                                placeholder="you@company.com"
+                                class="input-field input-padded w-full pr-4 py-2 sm:py-2.5 rounded-xl text-sm">
+                        </div>
+                        <p id="email-err" class="hint-err hidden">Please enter a valid email address.</p>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-2.5">
+                        <label for="password" class="field-label !mb-1">Password</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </span>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                required
+                                autocomplete="new-password"
+                                placeholder="Min. 8 chars · 1 uppercase · 1 digit"
+                                class="input-field input-padded w-full pr-10 py-2 sm:py-2.5 rounded-xl text-sm">
+                            <button type="button" id="toggle-pw" class="eye-btn" aria-label="Toggle password visibility">
+                                <svg id="eye-pw" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Password strength bar + label on same row -->
+                        <div class="flex items-center gap-3 mt-1.5">
+                            <div class="flex gap-1.5 flex-1">
+                                <div id="s1" class="strength-seg flex-1 bg-slate-800"></div>
+                                <div id="s2" class="strength-seg flex-1 bg-slate-800"></div>
+                                <div id="s3" class="strength-seg flex-1 bg-slate-800"></div>
+                                <div id="s4" class="strength-seg flex-1 bg-slate-800"></div>
+                            </div>
+                            <p id="strength-label" class="text-xs sm:text-sm text-slate-400 font-medium shrink-0">Password strength</p>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="mb-2.5">
+                        <label for="confirm_password" class="field-label !mb-1">Confirm Password</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </span>
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                required
+                                autocomplete="new-password"
+                                placeholder="Re-enter your password"
+                                class="input-field input-padded w-full pr-10 py-2 sm:py-2.5 rounded-xl text-sm">
+                            <button type="button" id="toggle-cpw" class="eye-btn" aria-label="Toggle confirm password visibility">
+                                <svg id="eye-cpw" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="match-err" class="hint-err hidden">Passwords do not match.</p>
+                        <p id="match-ok"  class="hint-ok  hidden">Passwords match ✓</p>
+                    </div>
+
+                    <!-- Customer-only policy notice -->
+                    <div class="mb-3 px-3.5 py-2 rounded-xl flex items-center gap-2.5"
+                         style="background: rgba(99,102,241,0.1); border: 1px solid rgba(139,92,246,0.28);">
+                        <svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-indigo-200 text-xs sm:text-sm leading-snug">
+                            Self-registered accounts are provisioned as <span class="font-bold text-white">Customer</span> accounts. Admin &amp; Staff roles are assigned internally.
+                        </p>
+                    </div>
+
+                    <!-- Submit — dormant by default, lights up when all 4 fields pass -->
+                    <button type="submit" id="submit-btn"
+                            class="btn-primary btn-dormant w-full py-2.5 sm:py-3 rounded-xl text-white font-bold text-base tracking-wide flex items-center justify-center gap-2.5"
+                            aria-disabled="true">
+                        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Create Secure Account</span>
+                    </button>
+                </form>
+
+                <!-- Divider + Sign In link -->
+                <div class="mt-3 pt-2.5 border-t border-slate-800/80 text-center">
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Already have an account?
+                        <a href="{{ url_for('auth.login') }}"
+                           class="text-purple-300 hover:text-purple-200 font-bold transition-colors ml-1 underline underline-offset-4">
+                            Sign in here →
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Enlarged Security Indicators Footer -->
+                <div class="mt-3 pt-2.5 border-t border-slate-800/80 grid grid-cols-3 gap-2">
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div class="text-left leading-tight">
+                            <p class="text-white text-sm xl:text-base font-bold">Bcrypt</p>
+                            <p class="text-slate-300 text-xs sm:text-sm font-medium mt-0.5">Encrypted</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 border-x border-slate-800/80 px-1">
+                        <svg class="w-5 h-5 text-purple-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <div class="text-left leading-tight">
+                            <p class="text-white text-sm xl:text-base font-bold">MFA</p>
+                            <p class="text-slate-300 text-xs sm:text-sm font-medium mt-0.5">Protected</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 015.905-.75 1 1 0 001.937-.5A5.002 5.002 0 0010 2z"/>
+                        </svg>
+                        <div class="text-left leading-tight">
+                            <p class="text-white text-sm xl:text-base font-bold">RBAC</p>
+                            <p class="text-slate-300 text-xs sm:text-sm font-medium mt-0.5">Secured</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ================================================================
+        // ELEMENT REFERENCES
+        // ================================================================
+        var regCard       = document.getElementById('register-card');
+        var submitBtn     = document.getElementById('submit-btn');
+        var usernameInput = document.getElementById('username');
+        var usernameErr   = document.getElementById('username-err');
+        var emailInput    = document.getElementById('email');
+        var emailErr      = document.getElementById('email-err');
+        var pwInput       = document.getElementById('password');
+        var confirmInput  = document.getElementById('confirm_password');
+        var matchErr      = document.getElementById('match-err');
+        var matchOk       = document.getElementById('match-ok');
+        var segs          = ['s1','s2','s3','s4'].map(function(id) { return document.getElementById(id); });
+        var strLabel      = document.getElementById('strength-label');
+
+        // ================================================================
+        // PASSWORD VISIBILITY TOGGLES
+        // ================================================================
+        var EYE_OPEN = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
+        var EYE_SHUT = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
+
+        function makeToggle(btnId, eyeId, inputId) {
+            var btn   = document.getElementById(btnId);
+            var eye   = document.getElementById(eyeId);
+            var input = document.getElementById(inputId);
+            if (!btn) { return; }
+            btn.addEventListener('click', function() {
+                if (input.type === 'password') { input.type = 'text';     eye.innerHTML = EYE_SHUT; }
+                else                           { input.type = 'password'; eye.innerHTML = EYE_OPEN; }
+            });
+        }
+        makeToggle('toggle-pw',  'eye-pw',  'password');
+        makeToggle('toggle-cpw', 'eye-cpw', 'confirm_password');
+
+        // ================================================================
+        // CARD AMBIENT GLOW — intensified purple aura on input focus
+        // ================================================================
+        var allInputs = document.querySelectorAll('#register-card .input-field');
+        allInputs.forEach(function(field) {
+            field.addEventListener('focus', function() {
+                if (regCard) { regCard.classList.add('card-glow-active'); }
+            });
+            field.addEventListener('blur', function() {
+                var any = false;
+                allInputs.forEach(function(f) { if (f === document.activeElement) { any = true; } });
+                if (!any && regCard) { regCard.classList.remove('card-glow-active'); }
+            });
+        });
+
+        // ================================================================
+        // REAL-TIME FIELD VALIDATION
+        // ================================================================
+        var EMAIL_RE    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var NAME_RE     = /^[A-Za-z\s]+$/;
+        var COLORS      = ['#ef4444','#f97316','#eab308','#22c55e'];
+        var STR_LABELS  = ['Too Weak','Weak','Good','Strong'];
+
+        function updateFieldState(input, isValid) {
+            if (input.value.length === 0) {
+                input.classList.remove('field-valid', 'field-invalid');
+                return;
+            }
+            if (isValid) {
+                input.classList.add('field-valid');
+                input.classList.remove('field-invalid');
+            } else {
+                input.classList.add('field-invalid');
+                input.classList.remove('field-valid');
+            }
+        }
+
+        function isNameValid()    { var v = usernameInput.value.trim(); return v.length >= 3 && v.length <= 30 && NAME_RE.test(v); }
+        function isEmailValid()   { return EMAIL_RE.test(emailInput.value.trim()); }
+        function isPasswordValid(){ return pwInput.value.length >= 8; }
+        function isConfirmValid() { return confirmInput.value.length > 0 && pwInput.value === confirmInput.value; }
+
+        function updateStrength() {
+            var pw = pwInput.value;
+            var score = 0;
+            if (pw.length >= 8)          { score++; }
+            if (/[A-Z]/.test(pw))        { score++; }
+            if (/[0-9]/.test(pw))        { score++; }
+            if (/[^A-Za-z0-9]/.test(pw)) { score++; }
+            segs.forEach(function(seg) { seg.style.background = 'rgb(30,41,59)'; });
+            for (var i = 0; i < score; i++) { segs[i].style.background = COLORS[score - 1]; }
+            if (pw.length > 0) {
+                strLabel.textContent = STR_LABELS[score - 1] || 'Too Weak';
+                strLabel.style.color = COLORS[score - 1] || '#ef4444';
+            } else {
+                strLabel.textContent = 'Password strength';
+                strLabel.style.color = '#94a3b8';
+            }
+        }
+
+        function checkMatch() {
+            if (confirmInput.value === '') {
+                matchErr.classList.add('hidden');
+                matchOk.classList.add('hidden');
+                return;
+            }
+            if (pwInput.value !== confirmInput.value) {
+                matchErr.classList.remove('hidden');
+                matchOk.classList.add('hidden');
+            } else {
+                matchErr.classList.add('hidden');
+                matchOk.classList.remove('hidden');
+            }
+        }
+
+        function syncButtonState() {
+            var formValid = isNameValid() && isEmailValid() && isPasswordValid() && isConfirmValid();
+            if (formValid) {
+                submitBtn.classList.remove('btn-dormant');
+                submitBtn.classList.add('btn-lit');
+                submitBtn.removeAttribute('aria-disabled');
+                console.info('[PhishGuard] Register button lit — all fields valid.');
+            } else {
+                submitBtn.classList.add('btn-dormant');
+                submitBtn.classList.remove('btn-lit');
+                submitBtn.setAttribute('aria-disabled', 'true');
+            }
+        }
+
+        usernameInput.addEventListener('input', function() {
+            var val = usernameInput.value;
+            if (val.length === 0) { usernameErr.classList.add('hidden'); }
+            else if (val.length < 3) { usernameErr.textContent = 'Full name must be at least 3 characters long.'; usernameErr.classList.remove('hidden'); }
+            else if (val.length > 30) { usernameErr.textContent = 'Maximum 30 characters allowed.'; usernameErr.classList.remove('hidden'); }
+            else if (!NAME_RE.test(val)) { usernameErr.textContent = 'Letters and spaces only — no numbers or symbols.'; usernameErr.classList.remove('hidden'); }
+            else { usernameErr.classList.add('hidden'); }
+            updateFieldState(usernameInput, isNameValid());
+            syncButtonState();
+        });
+
+        emailInput.addEventListener('input', function() {
+            updateFieldState(emailInput, isEmailValid());
+            syncButtonState();
+        });
+        emailInput.addEventListener('blur', function() {
+            if (emailInput.value && !isEmailValid()) {
+                emailErr.classList.remove('hidden');
+            } else {
+                emailErr.classList.add('hidden');
+            }
+        });
+
+        pwInput.addEventListener('input', function() {
+            updateStrength();
+            updateFieldState(pwInput, isPasswordValid());
+            checkMatch();
+            updateFieldState(confirmInput, isConfirmValid());
+            syncButtonState();
+        });
+
+        confirmInput.addEventListener('input', function() {
+            checkMatch();
+            updateFieldState(confirmInput, isConfirmValid());
+            syncButtonState();
+        });
+
+        syncButtonState();
+
+        // ================================================================
+        // FORM SUBMIT — BLUEPRINT HANDSHAKE CEREMONY + FLASK SUBMIT
+        // ================================================================
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var form = this;
+
+            var uVal = usernameInput.value.trim();
+            if (!uVal || uVal.length < 3) {
+                usernameErr.textContent = 'Full name must be at least 3 characters long.';
+                usernameErr.classList.remove('hidden');
+                usernameInput.focus();
+                return;
+            }
+            if (!NAME_RE.test(uVal) || uVal.length > 30) {
+                usernameErr.textContent = 'Please enter a valid full name (letters and spaces only, max 30 chars).';
+                usernameErr.classList.remove('hidden');
+                usernameInput.focus();
+                return;
+            }
+            if (!isEmailValid()) {
+                emailErr.classList.remove('hidden');
+                emailInput.focus();
+                return;
+            }
+            if (!isPasswordValid()) {
+                pwInput.focus();
+                return;
+            }
+            if (pwInput.value !== confirmInput.value) {
+                matchErr.classList.remove('hidden');
+                confirmInput.focus();
+                return;
+            }
+
+            console.info('[PhishGuard] Form valid — igniting Blueprint Handshake ceremony.');
+
+            form.querySelectorAll('input, button, select, textarea').forEach(function(el) {
+                el.disabled = true;
+            });
+            submitBtn.style.pointerEvents = 'none';
+
+            var toast = document.getElementById('register-success-toast');
+            if (toast) {
+                toast.classList.add('visible');
+                requestAnimationFrame(function() {
+                    var icon = toast.querySelector('svg');
+                    if (icon) {
+                        var iconRect = icon.getBoundingClientRect();
+                        var cx = iconRect.left + iconRect.width  / 2;
+                        var cy = iconRect.top  + iconRect.height / 2;
+                        for (var i = 0; i < 8; i++) {
+                            (function(delay) {
+                                var bloom = document.createElement('div');
+                                bloom.className = 'toast-bloom';
+                                var size = 10 + Math.random() * 14;
+                                bloom.style.cssText = [
+                                    'width:'  + size + 'px',
+                                    'height:' + size + 'px',
+                                    'left:'   + (cx - size / 2) + 'px',
+                                    'top:'    + (cy - size / 2) + 'px',
+                                    'background: rgba(16,185,129,' + (0.5 + Math.random() * 0.4) + ')',
+                                    'animation-delay:' + delay + 's'
+                                ].join(';');
+                                document.body.appendChild(bloom);
+                                setTimeout(function() {
+                                    if (bloom.parentNode) { bloom.parentNode.removeChild(bloom); }
+                                }, 900 + delay * 1000);
+                            }(i * 0.06));
+                        }
+                    }
+                    console.info('[PhishGuard] Particle bloom burst fired.');
+                });
+            }
+
+            var blueprint = document.getElementById('blueprint-overlay');
+            if (blueprint) {
+                void blueprint.offsetWidth;
+                blueprint.classList.add('handshake-active');
+                console.info('[PhishGuard] Blueprint Handshake overlay ignited.');
+            }
+
+            setTimeout(function() {
+                console.info('[PhishGuard] Ceremony complete — re-enabling fields and submitting to Flask.');
+                form.querySelectorAll('input, button, select, textarea').forEach(function(el) {
+                    el.disabled = false;
+                });
+                form.submit();
+            }, 1600);
+        });
+
+        // ================================================================
+        // MATERIAL RIPPLE EFFECT on CTA button
+        // ================================================================
+        submitBtn.addEventListener('click', function(event) {
+            if (submitBtn.classList.contains('btn-dormant')) { return; }
+
+            var ripple = document.createElement('span');
+            ripple.className = 'ripple-circle';
+            var rect = submitBtn.getBoundingClientRect();
+            var size = Math.max(rect.width, rect.height);
+            var x    = event.clientX - rect.left - size / 2;
+            var y    = event.clientY - rect.top  - size / 2;
+            ripple.style.width  = size + 'px';
+            ripple.style.height = size + 'px';
+            ripple.style.left   = x + 'px';
+            ripple.style.top    = y + 'px';
+            submitBtn.appendChild(ripple);
+            setTimeout(function() { if (ripple.parentNode) { ripple.parentNode.removeChild(ripple); } }, 700);
+            console.info('[PhishGuard] Register CTA ripple fired.');
+        });
+
+    }());
+    </script>
+
+    <!-- Neon-green success toast (hidden off-screen by default) -->
+    <div id="register-success-toast">
+        <svg style="width:22px; height:22px; flex-shrink:0; position:relative;" fill="none" viewBox="0 0 24 24" stroke="#10b981" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Account successfully provisioned as Customer! Redirecting to login&hellip;</span>
+    </div>
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>

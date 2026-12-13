@@ -1,0 +1,4 @@
+# 这里存放数据集 CSV 文件 / Dataset CSV files go here
+# 例如: phishing_emails.csv, legitimate_emails.csv
+# 可从 Kaggle 下载 / Download from Kaggle
+# 这个文件夹已在 .gitignore 中排除 / This folder is excluded from git

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticator Verification | PhishGuard Security Platform</title>
+    <meta name="description" content="Enter your Google Authenticator code to complete two-factor authentication on PhishGuard.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: {
+                        'slide-up':   'slideUp 0.55s cubic-bezier(0.16,1,0.3,1)',
+                        'pulse-slow': 'pulse 2.5s ease-in-out infinite',
+                        'ping-slow':  'ping 2.2s cubic-bezier(0,0,0.2,1) infinite',
+                        'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        slideUp:   { '0%': { opacity: '0', transform: 'translateY(28px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        glowPulse: { '0%,100%': { opacity: '0.15' }, '50%': { opacity: '0.3' } },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ---- Background ---- */
+        .bg-mesh {
+            background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.12) 0%, transparent 58%),
+                        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.10) 0%, transparent 52%),
+                        linear-gradient(160deg, #060812 0%, #0d1029 45%, #07091a 100%);
+        }
+
+        /* ---- Glassmorphism card ---- */
+        .glass-card {
+            background: rgba(8, 10, 25, 0.85);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            box-shadow: 0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+            transition: box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+        .glass-card.card-glow-active {
+            box-shadow:
+                0 32px 80px rgba(0,0,0,0.6),
+                inset 0 1px 0 rgba(255,255,255,0.04),
+                0 0 0 1px rgba(139,92,246,0.4),
+                0 0 60px rgba(139,92,246,0.25),
+                0 0 120px rgba(99,102,241,0.14);
+            border-color: rgba(139,92,246,0.5);
+        }
+
+        /* ---- Orbs ---- */
+        .orb {
+            position: fixed; border-radius: 50%;
+            filter: blur(90px); pointer-events: none;
+            animation: floatOrb 9s ease-in-out infinite;
+        }
+        @keyframes floatOrb {
+            0%,100% { transform: translateY(0px) scale(1); }
+            50%      { transform: translateY(-22px) scale(1.04); }
+        }
+
+        /* ---- OTP individual boxes ---- */
+        .otp-box {
+            width: 54px; height: 64px;
+            text-align: center; font-size: 1.65rem; font-weight: 800;
+            letter-spacing: 0; border-radius: 14px;
+            border: 1.5px solid rgba(71, 85, 105, 0.5);
+            background: rgba(15, 20, 50, 0.75);
+            color: #e2e8f0; caret-color: #22c55e;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            font-family: 'Inter', monospace;
+        }
+        .otp-box:focus {
+            outline: none;
+            border-color: #22c55e;
+            background: rgba(30, 70, 35, 0.35);
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.28), 0 0 22px rgba(34,197,94,0.18);
+        }
+        .otp-box.filled {
+            border-color: rgba(34,197,94,0.65);
+            background: rgba(34,197,94,0.1);
+        }
+
+        /* ---- Attempt dots ---- */
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin: 0 3px; }
+
+        /* ---- Verify button ---- */
+        .btn-verify {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 60%, #15803d 100%);
+            transition: transform 0.18s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s cubic-bezier(0.4,0,0.2,1), opacity 0.2s;
+            position: relative; overflow: hidden;
+        }
+        .btn-verify::before {
+            content: '';
+            position: absolute; top: -50%; left: -65%;
+            width: 40%; height: 200%;
+            background: rgba(255,255,255,0.13);
+            transform: skewX(-20deg);
+            transition: left 0.45s ease;
+        }
+        .btn-verify:hover::before { left: 125%; }
+        .btn-verify:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(34,197,94,0.55); }
+        .btn-verify:active {
+            transform: scale(0.96) translateY(0);
+            box-shadow: 0 2px 12px rgba(34,197,94,0.3);
+        }
+        .btn-verify:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-verify:disabled::before { display: none; }
+
+        /* ---- Cyber mesh grid ---- */
+        .cyber-mesh {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(34,197,94,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34,197,94,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: cyberMeshPulse 10s ease-in-out infinite;
+        }
+        @keyframes cyberMeshPulse {
+            0%, 100% { opacity: 0.4; }
+            50%       { opacity: 1; }
+        }
+
+        /* ---- Entrance animations ---- */
+        .entrance-item {
+            opacity: 0;
+            animation: entranceFadeUp 0.65s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        @keyframes entranceFadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---- Ripple effect ---- */
+        .ripple-circle {
+            position: absolute; border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: rippleExpand 0.65s cubic-bezier(0.4,0,0.2,1) forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleExpand {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* ---- Refresh indicator ---- */
+        .refresh-ring {
+            animation: refreshSpin 30s linear infinite;
+        }
+        @keyframes refreshSpin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mfa_cyber_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh mfa-theme-totp min-h-screen font-sans flex flex-col items-center justify-center relative overflow-y-auto py-8">
+
+    <!-- Cyber mesh grid -->
+    <div class="cyber-mesh" aria-hidden="true"></div>
+
+    <!-- Orbs -->
+    <div class="orb animate-glow-pulse" style="width:520px;height:520px;background:radial-gradient(circle,rgba(34,197,94,1),transparent);top:-12%;left:-10%;z-index:1;"></div>
+    <div class="orb animate-glow-pulse" style="width:400px;height:400px;background:radial-gradient(circle,rgba(22,163,74,1),transparent);bottom:-12%;right:-8%;animation-delay:-4.5s;z-index:1;"></div>
+    <div class="orb animate-glow-pulse" style="width:260px;height:260px;background:radial-gradient(circle,rgba(74,222,128,1),transparent);top:55%;left:68%;animation-delay:-2s;z-index:1;"></div>
+
+    {% include 'auth/_mfa_cyber_bg.html' %}
+
+    <!-- Card wrapper -->
+    <div class="w-full max-w-md px-4 py-8 relative z-10">
+
+        <!-- Header section -->
+        <div class="text-center mb-7 entrance-item" style="animation-delay: 0.05s;">
+            <div class="relative inline-flex items-center justify-center mb-4">
+                <div class="absolute w-24 h-24 rounded-full animate-ping-slow opacity-10"
+                     style="background: radial-gradient(circle, rgba(34,197,94,0.6), transparent);"></div>
+                <div class="relative flex items-center justify-center w-20 h-20 rounded-2xl"
+                     style="background: linear-gradient(135deg, #052e16 0%, #14532d 60%, #052e16 100%);
+                            box-shadow: 0 0 0 1px rgba(34,197,94,0.35), 0 0 36px rgba(34,197,94,0.4), 0 0 72px rgba(22,163,74,0.2);">
+                    <!-- Google Authenticator shield icon -->
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 4L8 12v12c0 11 7 18 16 20 9-2 16-9 16-20V12L24 4z"
+                              stroke="#22c55e" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+                        <circle cx="24" cy="24" r="8" stroke="#4ade80" stroke-width="1.5" fill="none">
+                            <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="30s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="24" cy="16" r="1.5" fill="#22c55e">
+                            <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="30s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="24" y="28" text-anchor="middle" fill="#86efac" font-size="10" font-weight="800" font-family="Inter, sans-serif">G</text>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-2xl font-extrabold text-white tracking-tight">Google Authenticator</h1>
+            <p class="text-slate-400 text-sm mt-1.5">Enter the 6-digit code from your Authenticator app</p>
+            <p class="text-emerald-400 text-xs mt-1 font-mono font-semibold tracking-wide">{{ masked_email }}</p>
+        </div>
+
+        <!-- MFA card -->
+        <div class="glass-card rounded-2xl p-8 entrance-item" id="mfa-card" style="animation-delay: 0.13s;">
+
+            <!-- Flash alerts -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="mb-5 px-4 py-3.5 rounded-xl text-sm font-medium flex items-start gap-3
+                            {% if category == 'danger' %} bg-red-950/60 border border-red-500/40 text-red-300
+                            {% elif category == 'warning' %} bg-amber-950/60 border border-amber-500/40 text-amber-300
+                            {% else %} bg-blue-950/60 border border-blue-500/40 text-blue-300 {% endif %}">
+                            <svg class="w-5 h-5 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <p class="font-bold text-xs uppercase tracking-widest mb-0.5">Security Alert</p>
+                                <p class="text-xs opacity-90">{{ message }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Info banner + attempts row -->
+            <div class="flex items-center justify-between mb-7 px-1">
+
+                <!-- Left: Authenticator status -->
+                <div class="flex items-center gap-3.5">
+                    <div class="relative w-16 h-16 flex items-center justify-center">
+                        <!-- Spinning ring representing 30s refresh cycle -->
+                        <svg class="absolute inset-0 refresh-ring" width="64" height="64" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(34,197,94,0.2)" stroke-width="3"/>
+                            <circle cx="32" cy="32" r="28" fill="none" stroke="#22c55e" stroke-width="3"
+                                    stroke-dasharray="176" stroke-dashoffset="132" stroke-linecap="round"/>
+                        </svg>
+                        <svg class="w-7 h-7 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold uppercase tracking-widest">Method</p>
+                        <p class="text-xs font-bold mt-0.5" style="color:#4ade80;">Authenticator App</p>
+                        <p class="text-[10px] text-slate-600 mt-0.5">Code refreshes every 30s</p>
+                    </div>
+                </div>
+
+                <!-- Right: attempt dots -->
+                <div class="text-right">
+                    <p class="text-xs text-slate-400 mb-1.5 font-semibold uppercase tracking-widest">Attempts</p>
+                    <div id="attempt-dots" class="flex justify-end gap-1.5"></div>
+                    <p class="text-xs text-slate-500 mt-1.5">
+                        <span id="attempts-number" class="font-black text-amber-400">{{ remaining_attempts }}</span>
+                        <span class="text-slate-600">/ 3 left</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- TOTP form -->
+            <form method="POST" action="{{ url_for('auth.mfa_totp') }}" id="mfa-form">
+
+                <!-- Hidden field carries the assembled 6-digit code -->
+                <input type="hidden" id="otp_code" name="otp_code" value="">
+
+                <!-- 6 split digit boxes -->
+                <div class="flex justify-center gap-2 mb-6" id="otp-boxes-container">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp0" class="otp-box" autocomplete="off" aria-label="Digit 1">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp1" class="otp-box" autocomplete="off" aria-label="Digit 2">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp2" class="otp-box" autocomplete="off" aria-label="Digit 3">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp3" class="otp-box" autocomplete="off" aria-label="Digit 4">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp4" class="otp-box" autocomplete="off" aria-label="Digit 5">
+                    <input type="text" inputmode="numeric" maxlength="1" id="otp5" class="otp-box" autocomplete="off" aria-label="Digit 6">
+                </div>
+
+                <!-- Trust device checkbox -->
+                <div class="flex items-center justify-center gap-2.5 mb-5">
+                    <input type="checkbox" id="trust_device" name="trust_device" value="1"
+                           class="w-4 h-4 rounded accent-emerald-500 cursor-pointer">
+                    <label for="trust_device" class="text-slate-400 text-sm cursor-pointer hover:text-slate-300 transition-colors select-none">
+                        Trust this device for 30 days
+                    </label>
+                </div>
+
+                <!-- Verify button -->
+                <button type="submit" id="verify-btn" disabled
+                        class="btn-verify w-full py-3.5 rounded-xl text-white font-bold text-sm tracking-wide">
+                    <span class="flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Verify Authenticator Code
+                    </span>
+                </button>
+            </form>
+
+            <!-- Back to login -->
+            <div class="mt-5 text-center">
+                <a href="{{ url_for('auth.login') }}"
+                   class="text-slate-600 hover:text-slate-400 text-xs transition-colors flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Return to Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // OTP BOX CONTROLLER (identical to mfa.html)
+        // ================================================================
+        const OTP_LENGTH  = 6;
+        const otpBoxes    = [];
+        for (let i = 0; i < OTP_LENGTH; i++) { otpBoxes.push(document.getElementById('otp' + i)); }
+        const hiddenInput = document.getElementById('otp_code');
+        const verifyBtn   = document.getElementById('verify-btn');
+
+        window.addEventListener('load', function() {
+            otpBoxes[0].focus();
+            renderDots(parseInt("{{ remaining_attempts }}", 10));
+        });
+
+        otpBoxes.forEach(function(box, index) {
+            box.addEventListener('input', function() {
+                box.value = box.value.replace(/[^0-9]/g, '');
+                if (box.value.length === 1) {
+                    box.classList.add('filled');
+                    if (index < OTP_LENGTH - 1) { otpBoxes[index + 1].focus(); }
+                } else {
+                    box.classList.remove('filled');
+                }
+                assembleCode();
+            });
+
+            box.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && box.value === '' && index > 0) {
+                    otpBoxes[index - 1].value = '';
+                    otpBoxes[index - 1].classList.remove('filled');
+                    otpBoxes[index - 1].focus();
+                    assembleCode();
+                }
+            });
+
+            box.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const digits = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '').split('');
+                let fi = index;
+                digits.forEach(function(d) {
+                    if (fi < OTP_LENGTH) {
+                        otpBoxes[fi].value = d;
+                        otpBoxes[fi].classList.add('filled');
+                        fi++;
+                    }
+                });
+                otpBoxes[Math.min(fi, OTP_LENGTH - 1)].focus();
+                assembleCode();
+            });
+        });
+
+        function assembleCode() {
+            let code = '';
+            otpBoxes.forEach(function(b) { code += b.value; });
+            hiddenInput.value = code;
+            verifyBtn.disabled = (code.length !== OTP_LENGTH);
+        }
+
+        // ================================================================
+        // ATTEMPT DOTS
+        // ================================================================
+        function renderDots(remaining) {
+            const container = document.getElementById('attempt-dots');
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                if (i < remaining) {
+                    dot.style.background = remaining === 1 ? '#ef4444' : (remaining === 2 ? '#f59e0b' : '#22c55e');
+                    dot.style.boxShadow  = remaining === 1 ? '0 0 6px #ef4444' : (remaining === 2 ? '0 0 6px #f59e0b' : '0 0 6px #22c55e');
+                } else {
+                    dot.style.background = 'rgba(71,85,105,0.4)';
+                }
+                container.appendChild(dot);
+            }
+        }
+
+        // Prevent double-submit
+        document.getElementById('mfa-form').addEventListener('submit', function() {
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<span class="flex items-center justify-center gap-2"><svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>Verifying…</span>';
+        });
+
+        // ================================================================
+        // ENTRANCE ANIMATION CLEANUP
+        // ================================================================
+        (function() {
+            var mfaCard = document.getElementById('mfa-card');
+            if (!mfaCard) { return; }
+            mfaCard.addEventListener('animationend', function(e) {
+                if (e.animationName !== 'entranceFadeUp') { return; }
+                mfaCard.classList.remove('entrance-item');
+                mfaCard.style.opacity   = '1';
+                mfaCard.style.transform = 'translateY(0)';
+            }, { once: true });
+        })();
+
+        // ================================================================
+        // CARD AMBIENT GLOW
+        // ================================================================
+        (function() {
+            var mfaCard = document.getElementById('mfa-card');
+            if (!mfaCard) { return; }
+            otpBoxes.forEach(function(box) {
+                box.addEventListener('focus', function() { mfaCard.classList.add('card-glow-active'); });
+                box.addEventListener('blur', function() {
+                    var anyFocused = false;
+                    otpBoxes.forEach(function(b) { if (b === document.activeElement) { anyFocused = true; } });
+                    if (!anyFocused) { mfaCard.classList.remove('card-glow-active'); }
+                });
+            });
+        })();
+
+        // ================================================================
+        // MATERIAL RIPPLE EFFECT
+        // ================================================================
+        (function() {
+            verifyBtn.addEventListener('click', function(event) {
+                if (verifyBtn.disabled) { return; }
+                var ripple = document.createElement('span');
+                ripple.className = 'ripple-circle';
+                var rect = verifyBtn.getBoundingClientRect();
+                var size = Math.max(rect.width, rect.height);
+                var x    = event.clientX - rect.left - size / 2;
+                var y    = event.clientY - rect.top  - size / 2;
+                ripple.style.width  = size + 'px';
+                ripple.style.height = size + 'px';
+                ripple.style.left   = x + 'px';
+                ripple.style.top    = y + 'px';
+                verifyBtn.appendChild(ripple);
+                setTimeout(function() {
+                    if (ripple.parentNode) { ripple.parentNode.removeChild(ripple); }
+                }, 700);
+            });
+        })();
+    </script>
+
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>

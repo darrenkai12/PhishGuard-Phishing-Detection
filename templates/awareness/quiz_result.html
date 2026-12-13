@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Assessment Result #{{ record.id }} | PhishGuard</title>
+
+    <!-- Tailwind CSS CDN & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.875rem', { lineHeight: '1.35rem' }],
+                        'sm':   ['1rem',     { lineHeight: '1.5rem' }],
+                        'base': ['1.125rem', { lineHeight: '1.65rem' }],
+                        'lg':   ['1.25rem',  { lineHeight: '1.75rem' }],
+                        'xl':   ['1.375rem', { lineHeight: '1.85rem' }],
+                        '2xl':  ['1.625rem', { lineHeight: '2.1rem' }],
+                        '3xl':  ['2rem',     { lineHeight: '2.35rem' }],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #070914; color: #f8fafc; }
+        .bg-mesh {
+            background: radial-gradient(ellipse at 25% 35%, rgba(99,102,241,0.13) 0%, transparent 60%),
+                        radial-gradient(ellipse at 75% 15%, rgba(139,92,246,0.11) 0%, transparent 55%),
+                        linear-gradient(160deg, #060812 0%, #0d1029 45%, #07091a 100%);
+        }
+        .glass-card {
+            background: rgba(13, 17, 38, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+        }
+        .badge-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-indigo  { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+        .badge-amber   { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-red     { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh theme-result min-h-screen py-10 px-4 md:px-8 relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <div class="w-[92%] lg:w-[80%] max-w-[1440px] mx-auto space-y-8 relative z-10">
+
+        <!-- Top Navigation Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Dashboard
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('awareness.quiz_history') }}" class="awareness-btn-secondary px-4 py-2.5 rounded-xl text-sm font-bold">
+                    Quiz History
+                </a>
+                <a href="{{ url_for('awareness.educational_materials') }}" class="awareness-btn-secondary px-4 py-2.5 rounded-xl text-sm font-bold">
+                    Study Guide
+                </a>
+                <a href="{{ url_for('awareness.quiz_home') }}" class="awareness-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">
+                    Retake Quiz
+                </a>
+            </div>
+        </div>
+
+        <!-- Score Overview Card -->
+        <div class="glass-card rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="badge-{{ tier_info.badge_color }} px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider">
+                        {{ tier_info.tier }} (Grade {{ tier_info.grade }})
+                    </span>
+                    <h1 class="text-3xl font-black text-white mt-3 tracking-tight">Assessment Evaluation Complete</h1>
+                    <p class="text-xs text-slate-400 mt-1">Completed on {{ record.completed_at | myt('%Y-%m-%d %H:%M') }} (MYT)</p>
+                    <p class="text-sm text-slate-300 mt-3 max-w-xl leading-relaxed">
+                        {{ tier_info.message }}
+                    </p>
+                </div>
+                <!-- Circular Score Display -->
+                <div class="flex-shrink-0 text-center p-5 rounded-2xl bg-slate-900/80 border border-slate-800 w-full md:w-44">
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Final Score</p>
+                    <div class="text-4xl font-black text-white mt-1">
+                        <span class="text-indigo-400">{{ record.score }}</span><span class="text-slate-600 text-2xl font-normal"> / {{ record.total_questions }}</span>
+                    </div>
+                    <p class="text-xs font-mono font-bold text-emerald-400 mt-1">
+                        {{ "%.0f"|format((record.score / record.total_questions) * 100) }}% Accuracy
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             DETAILED BREAKDOWN BY QUESTION (Educational Explanations)
+        ============================================================ -->
+        {% if quiz_detail %}
+        <div class="space-y-6">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                Detailed Scenario Breakdown & Educational Red Flags
+            </h3>
+
+            {% for item in quiz_detail %}
+            <div class="glass-card rounded-2xl p-6 border-l-4 {% if item.is_correct %}border-l-emerald-500{% else %}border-l-red-500{% endif %}">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold text-white uppercase tracking-wider">Scenario #{{ item.id }} · {{ item.category }}</span>
+                    {% if item.is_correct %}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                        ✓ Correct (+1)
+                    </span>
+                    {% else %}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-950/60 text-red-400 border border-red-500/30">
+                        ✗ Incorrect (0)
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Scenario Snippet -->
+                <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs mb-3 space-y-1">
+                    <div><span class="text-slate-500 font-semibold">From:</span> <span class="text-slate-300 font-mono">{{ item.sender }}</span></div>
+                    <div><span class="text-slate-500 font-semibold">Subject:</span> <span class="text-slate-200 font-bold">{{ item.subject }}</span></div>
+                </div>
+
+                <p class="text-xs text-white font-bold mb-2">{{ item.question }}</p>
+
+                <!-- Educational Analysis -->
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-1.5 mt-3">
+                    <div class="text-indigo-300 font-semibold flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Primary Red Flag: {{ item.red_flag }}
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">{{ item.explanation }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Bottom Action Bar -->
+        <div class="pt-4 text-center">
+            <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn px-5 py-3 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all inline-flex items-center gap-2"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Return to Personal Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>
+

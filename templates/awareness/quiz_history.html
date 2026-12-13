@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Evaluation History | PhishGuard Awareness</title>
+
+    <!-- Tailwind CSS CDN & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.875rem', { lineHeight: '1.35rem' }],
+                        'sm':   ['1rem',     { lineHeight: '1.5rem' }],
+                        'base': ['1.125rem', { lineHeight: '1.65rem' }],
+                        'lg':   ['1.25rem',  { lineHeight: '1.75rem' }],
+                        'xl':   ['1.375rem', { lineHeight: '1.85rem' }],
+                        '2xl':  ['1.625rem', { lineHeight: '2.1rem' }],
+                        '3xl':  ['2rem',     { lineHeight: '2.35rem' }],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #070914; color: #f8fafc; }
+        .bg-mesh {
+            background: radial-gradient(ellipse at 15% 25%, rgba(99,102,241,0.14) 0%, transparent 60%),
+                        radial-gradient(ellipse at 85% 70%, rgba(14,165,233,0.12) 0%, transparent 60%),
+                        linear-gradient(160deg, #060812 0%, #0c102a 50%, #07091a 100%);
+        }
+        .glass-card {
+            background: rgba(13, 17, 38, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .btn-action {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(14, 165, 233, 0.55);
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh theme-history min-h-screen py-10 px-4 md:px-8 relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <div class="w-[92%] lg:w-[80%] max-w-[1440px] mx-auto space-y-8 relative z-10">
+
+        <!-- Top Navigation Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Return to Dashboard
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('awareness.educational_materials') }}" class="awareness-btn-secondary px-4 py-2.5 rounded-xl text-sm font-bold">
+                    Study Guide
+                </a>
+                <a href="{{ url_for('awareness.quiz_home') }}" class="awareness-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Take New Quiz
+                </a>
+            </div>
+        </div>
+
+        <!-- Header Overview Panel -->
+        <div class="glass-card rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-indigo-300 mb-3"
+                          style="background: rgba(99,102,241,0.18); border: 1px solid rgba(99,102,241,0.3);">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Assessment Ledger
+                    </span>
+                    <h1 class="text-3xl font-black text-white tracking-tight">Security Evaluation History</h1>
+                    <p class="text-slate-400 text-xs md:text-sm mt-1 max-w-xl">
+                        Review all previous simulated phishing evaluations. Click any attempt to review your exact chosen answers and red-flag analysis.
+                    </p>
+                </div>
+
+                <!-- 2 Summary Badges -->
+                <div class="flex items-center gap-4 w-full md:w-auto">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex-1 md:w-32">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest block">Attempts</span>
+                        <span class="text-2xl font-black text-white mt-0.5 block">{{ total_attempts }}</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-center flex-1 md:w-36">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest block">Best Score</span>
+                        <span class="text-2xl font-black text-emerald-400 mt-0.5 block">{{ best_score }} <span class="text-xs text-slate-600 font-normal">/ 10</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Ledger Table -->
+        <div class="glass-card rounded-2xl p-6">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+                <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                Assessment Submissions History
+            </h2>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800/80">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-950/80 text-slate-400 font-bold uppercase tracking-wider border-b border-slate-800">
+                        <tr>
+                            <th class="py-3.5 px-4">Evaluation ID</th>
+                            <th class="py-3.5 px-4">Score & Accuracy</th>
+                            <th class="py-3.5 px-4">Awareness Tier</th>
+                            <th class="py-3.5 px-4">Completed Date (MYT)</th>
+                            <th class="py-3.5 px-4 text-right">Review Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                        {% if history_items %}
+                            {% for item in history_items %}
+                            <tr class="history-row hover:bg-slate-900/50 transition-colors">
+                                <td class="py-4 px-4 font-mono font-bold text-slate-400">#{{ item.id }}</td>
+                                <td class="py-4 px-4 font-mono">
+                                    <span class="text-base font-bold text-white">{{ item.score }}</span>
+                                    <span class="text-slate-500"> / {{ item.total_questions }}</span>
+                                    <span class="ml-2 px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-950/70 text-indigo-300 border border-indigo-500/20">
+                                        {{ item.percentage }}%
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold inline-block"
+                                          style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); color: #818cf8;">
+                                        {{ item.tier }} (Grade {{ item.grade }})
+                                    </span>
+                                </td>
+                                <td class="py-4 px-4 font-mono text-slate-400">
+                                    {{ item.completed_at | myt('%Y-%m-%d %H:%M') }}
+                                </td>
+                                <td class="py-4 px-4 text-right">
+                                    <a href="{{ url_for('awareness.view_result', result_id=item.id) }}"
+                                       class="awareness-btn-secondary whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5">
+                                        <span>View Answers</span>
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="py-8 text-center text-slate-500 italic">
+                                    No evaluations recorded yet. Take your first quiz to evaluate your awareness!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination footer -->
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                <p class="text-slate-500 text-xs" id="history-count-label">
+                    Showing 1 to 10 of {{ history_items | length }} attempts
+                </p>
+                
+                <div class="flex items-center gap-1.5" id="history-pagination-controls">
+                    <button id="btn-history-prev" onclick="changeHistoryPage(-1)"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            style="background: rgba(71,85,105,0.25); border: 1px solid rgba(71,85,105,0.4); color: #cbd5e1;">
+                        &larr; Prev
+                    </button>
+                    <span id="history-page-indicator" class="px-3 py-1 text-xs font-mono font-bold text-slate-400">
+                        Page 1 of 1
+                    </span>
+                    <button id="btn-history-next" onclick="changeHistoryPage(1)"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            style="background: rgba(71,85,105,0.25); border: 1px solid rgba(71,85,105,0.4); color: #cbd5e1;">
+                        Next &rarr;
+                    </button>
+                </div>
+
+                <p class="text-slate-600 text-xs hidden sm:block">
+                    10 records per page
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        var currentHistoryPage = 1;
+        var historyPageSize = 10;
+        var allHistoryRows = Array.from(document.querySelectorAll('.history-row'));
+
+        function renderHistoryPagination() {
+            var total = allHistoryRows.length;
+            var totalPages = Math.max(1, Math.ceil(total / historyPageSize));
+            if (currentHistoryPage > totalPages) currentHistoryPage = totalPages;
+            if (currentHistoryPage < 1) currentHistoryPage = 1;
+
+            var startIndex = (currentHistoryPage - 1) * historyPageSize;
+            var endIndex = Math.min(startIndex + historyPageSize, total);
+
+            allHistoryRows.forEach(function(row) {
+                row.style.display = 'none';
+            });
+
+            for (var i = startIndex; i < endIndex; i++) {
+                if (allHistoryRows[i]) allHistoryRows[i].style.display = '';
+            }
+
+            var countLabel = document.getElementById('history-count-label');
+            var indicator = document.getElementById('history-page-indicator');
+            var btnPrev = document.getElementById('btn-history-prev');
+            var btnNext = document.getElementById('btn-history-next');
+
+            if (countLabel) {
+                countLabel.textContent = total > 0
+                    ? 'Showing ' + (startIndex + 1) + ' to ' + endIndex + ' of ' + total + ' attempts'
+                    : 'Showing 0 attempts';
+            }
+            if (indicator) indicator.textContent = 'Page ' + currentHistoryPage + ' of ' + totalPages;
+            if (btnPrev) btnPrev.disabled = (currentHistoryPage <= 1);
+            if (btnNext) btnNext.disabled = (currentHistoryPage >= totalPages);
+        }
+
+        function changeHistoryPage(direction) {
+            currentHistoryPage += direction;
+            renderHistoryPagination();
+        }
+
+        renderHistoryPagination();
+    </script>
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>
+

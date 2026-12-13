@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Educational Materials & Security Playbook | PhishGuard</title>
+
+    <!-- Tailwind CSS CDN & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.875rem', { lineHeight: '1.35rem' }],
+                        'sm':   ['1rem',     { lineHeight: '1.5rem' }],
+                        'base': ['1.125rem', { lineHeight: '1.65rem' }],
+                        'lg':   ['1.25rem',  { lineHeight: '1.75rem' }],
+                        'xl':   ['1.375rem', { lineHeight: '1.85rem' }],
+                        '2xl':  ['1.625rem', { lineHeight: '2.1rem' }],
+                        '3xl':  ['2rem',     { lineHeight: '2.35rem' }],
+                        '4xl':  ['2.375rem', { lineHeight: '2.6rem' }],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #070914; color: #f8fafc; }
+        .bg-mesh {
+            background: radial-gradient(ellipse at 15% 25%, rgba(99,102,241,0.14) 0%, transparent 60%),
+                        radial-gradient(ellipse at 85% 70%, rgba(14,165,233,0.12) 0%, transparent 60%),
+                        linear-gradient(160deg, #060812 0%, #0c102a 50%, #07091a 100%);
+        }
+        .glass-card {
+            background: rgba(13, 17, 38, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .red-flag-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+        .safe-rule-badge {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+        .btn-start-quiz {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-start-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(14, 165, 233, 0.6);
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh theme-materials min-h-screen py-10 px-4 md:px-8 relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <div class="w-[92%] lg:w-[80%] max-w-[1440px] mx-auto relative z-10">
+
+        <!-- Top Navigation Bar -->
+        <div class="flex items-center justify-between mb-8">
+            <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Return to Dashboard
+            </a>
+        </div>
+
+        <!-- Hero Header -->
+        <div class="glass-card rounded-3xl p-8 md:p-10 mb-10 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-indigo-300 mb-4"
+                          style="background: rgba(99,102,241,0.18); border: 1px solid rgba(99,102,241,0.3);">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        Security Awareness Training & Playbook
+                    </span>
+                    <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-3">
+                        Phishing Identification & Defense Guide
+                    </h1>
+                    <p class="text-slate-400 text-sm md:text-base max-w-2xl leading-relaxed">
+                        Phishing emails and spoofed domains constitute over 85% of initial cyber compromise vectors.
+                        Master the 5 core red flag indicators below before testing your detection skills in the assessment quiz.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <a href="{{ url_for('awareness.quiz_home') }}" class="awareness-btn-primary px-6 py-3.5 rounded-xl font-extrabold text-sm flex items-center gap-2.5 whitespace-nowrap">
+                        <span>Start Security Quiz</span>
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 Core Red Flags Section -->
+        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-black text-sm border border-indigo-500/30">01</span>
+            5 Critical Phishing Red Flags
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+
+            <!-- Card 1: Sender & Domain Spoofing -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <span class="red-flag-badge px-2.5 py-1 rounded-lg text-xs font-mono font-bold">Red Flag #1</span>
+                </div>
+                <h3 class="text-white font-bold text-base mb-2">Lookalike Domains & Typosquatting</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    Attackers register domains closely resembling authentic brands by swapping letters, adding subdomains, or using homoglyphs (e.g. replacing lowercase <code class="text-indigo-300">l</code> with uppercase <code class="text-indigo-300">I</code> or number <code class="text-indigo-300">1</code>).
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-1.5">
+                    <div class="text-emerald-400 flex items-center gap-2">
+                        <span>✓ Legitimate:</span>
+                        <span class="text-slate-300">support@paypal.com</span>
+                    </div>
+                    <div class="text-rose-400 flex items-center gap-2">
+                        <span>✗ Spoofed:</span>
+                        <span class="text-rose-300 font-semibold">service@paypaI-verify.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Artificial Urgency & Coercive Phrasing -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="red-flag-badge px-2.5 py-1 rounded-lg text-xs font-mono font-bold">Red Flag #2</span>
+                </div>
+                <h3 class="text-white font-bold text-base mb-2">Artificial Urgency & Fear Appeals</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    Social engineering preys on cognitive panic. Threats of account suspension within 12–24 hours, legal action, or missed delivery fines are engineered to bypass rational deliberation and force impulsive clicks.
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-1.5">
+                    <div class="text-amber-400 font-semibold">⚠️ Typical Panic Triggers:</div>
+                    <div class="text-slate-300">"URGENT: Your account will be permanently locked in 2 hours."</div>
+                    <div class="text-slate-300">"Final Notice: Unauthorized sign-in detected, verify immediately."</div>
+                </div>
+            </div>
+
+            <!-- Card 3: Mismatched & Hidden Hyperlinks -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                    </div>
+                    <span class="red-flag-badge px-2.5 py-1 rounded-lg text-xs font-mono font-bold">Red Flag #3</span>
+                </div>
+                <h3 class="text-white font-bold text-base mb-2">Mismatched Anchor Text & Links</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    The displayed text in an email can say anything. Hovering your mouse cursor over the link reveals its true destination URL in your browser status bar. Mismatches or raw IP addresses are definitive indicators of compromise.
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-1.5">
+                    <div class="text-slate-400">Text Displayed: <span class="text-indigo-400 underline">https://apple.com/recover</span></div>
+                    <div class="text-rose-400">Actual Target: <span class="font-bold">http://185.220.101.5/apple-login.php</span></div>
+                </div>
+            </div>
+
+            <!-- Card 4: Dangerous Attachments & Double Extensions -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                        </svg>
+                    </div>
+                    <span class="red-flag-badge px-2.5 py-1 rounded-lg text-xs font-mono font-bold">Red Flag #4</span>
+                </div>
+                <h3 class="text-white font-bold text-base mb-2">Weaponized Attachments & Macros</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    Phishing attacks frequently bundle payloads inside compressed files (<code class="text-indigo-300">.zip</code>, <code class="text-indigo-300">.iso</code>, <code class="text-indigo-300">.rar</code>) or macro-enabled documents (<code class="text-indigo-300">.docm</code>, <code class="text-indigo-300">.xlsm</code>) disguised as receipts or invoices.
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-1.5">
+                    <div class="text-rose-400 flex items-center gap-2">
+                        <span>Dangerous:</span>
+                        <span class="text-rose-300">Remittance_Advice_Oct2026.pdf.exe</span>
+                    </div>
+                    <div class="text-rose-400 flex items-center gap-2">
+                        <span>Dangerous:</span>
+                        <span class="text-rose-300">Overdue_Invoice_#4892.xlsm (VBA Macros)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Authority Impersonation & BEC -->
+            <div class="glass-card rounded-2xl p-6 md:col-span-2">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <span class="red-flag-badge px-2.5 py-1 rounded-lg text-xs font-mono font-bold">Red Flag #5</span>
+                </div>
+                <h3 class="text-white font-bold text-base mb-2">Executive Impersonation (Business Email Compromise - BEC)</h3>
+                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                    Impersonating C-suite executives, senior directors, or trusted vendors requesting confidential wire transfers, gift cards, or banking information revisions. These emails typically demand bypassing standard accounting verification protocols.
+                </p>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono space-y-1.5">
+                    <div class="text-teal-400 font-semibold">🔍 Golden Rule for Wire / Banking Requests:</div>
+                    <div class="text-slate-300">Always verify financial change requests through an authenticated secondary channel (e.g., in-person confirmation or dialing an established corporate phone extension).</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- URL Anatomy Diagram Section -->
+        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-black text-sm border border-indigo-500/30">02</span>
+            How to Dissect a Deceptive URL
+        </h2>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8 mb-12">
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                Phishers rely on users reading only the first few words or the subdomain of a link. Remember: in a web address, <strong class="text-white">the true destination is determined solely by the domain immediately preceding the first single forward slash (<code class="text-indigo-300">/</code>)</strong>.
+            </p>
+
+            <!-- URL breakdown visual -->
+            <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 font-mono text-xs md:text-sm overflow-x-auto mb-6">
+                <div class="flex items-center gap-1 min-w-max pb-2 border-b border-slate-800">
+                    <span class="text-slate-500">https://</span>
+                    <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">login.microsoftonline.com</span>
+                    <span class="text-slate-500">.</span>
+                    <span class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">attacker-c2-portal.net</span>
+                    <span class="text-slate-500">/auth/login.html</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-4 text-xs">
+                    <div>
+                        <span class="text-amber-400 font-bold block mb-1">▲ Deceptive Subdomain</span>
+                        <span class="text-slate-400">Attackers prepend trusted names like "microsoftonline" as a subdomain to trick the human eye.</span>
+                    </div>
+                    <div>
+                        <span class="text-rose-400 font-bold block mb-1">▲ The Real Domain (Attacker Controlled)</span>
+                        <span class="text-slate-400">Because it precedes the path slash, traffic connects directly to the attacker's server!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safety Checklist Section -->
+        <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-black text-sm border border-indigo-500/30">03</span>
+            PhishGuard Defense Checklist
+        </h2>
+
+        <div class="glass-card rounded-2xl p-6 md:p-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✓</span>
+                    <div>
+                        <strong class="text-white block mb-0.5">Inspect Full Email Header & Address</strong>
+                        <span class="text-slate-400">Don't trust the display name alone. Expand the header to see the actual <code class="text-indigo-300">&lt;sender@domain.com&gt;</code>.</span>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✓</span>
+                    <div>
+                        <strong class="text-white block mb-0.5">Hover Before Clicking Any Links</strong>
+                        <span class="text-slate-400">Examine the status preview bar at the bottom of your screen to ensure domain matches expectations.</span>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✓</span>
+                    <div>
+                        <strong class="text-white block mb-0.5">Enable Multi-Factor Authentication (MFA)</strong>
+                        <span class="text-slate-400">Time-based One-Time Passwords (TOTP) protect accounts even if your password was harvested.</span>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5 font-bold">✓</span>
+                    <div>
+                        <strong class="text-white block mb-0.5">Run Suspicious Text Through PhishGuard</strong>
+                        <span class="text-slate-400">Paste headers, URLs, or content into PhishGuard Scanner for AI + Lexical heuristic threat scoring.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action Banner -->
+        <div class="p-8 rounded-3xl text-center relative overflow-hidden"
+             style="background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(14,165,233,0.2) 100%); border: 1px solid rgba(99,102,241,0.4);">
+            <h3 class="text-2xl font-black text-white mb-3">Ready to Put Your Knowledge to the Test?</h3>
+            <p class="text-slate-300 text-sm max-w-xl mx-auto mb-6">
+                Challenge yourself with 10 real-world simulated phishing email scenarios, test your threat awareness rating, and view detailed red-flag explanations!
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="{{ url_for('awareness.quiz_home') }}" class="awareness-btn-primary px-8 py-4 rounded-xl font-black text-base flex items-center gap-2 whitespace-nowrap">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Start Security Quiz Now
+                </a>
+                <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn px-6 py-4 rounded-xl text-slate-200 hover:text-white text-base font-bold transition-colors"
+                   style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>
+

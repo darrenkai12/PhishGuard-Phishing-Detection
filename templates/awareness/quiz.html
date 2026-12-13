@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Cybersecurity Quiz | PhishGuard Awareness</title>
+
+    <!-- Tailwind CSS CDN & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.875rem', { lineHeight: '1.35rem' }], // 12px -> 14px (+2px)
+                        'sm':   ['1rem',     { lineHeight: '1.5rem' }],  // 14px -> 16px (+2px)
+                        'base': ['1.125rem', { lineHeight: '1.65rem' }], // 16px -> 18px (+2px)
+                        'lg':   ['1.25rem',  { lineHeight: '1.75rem' }], // 18px -> 20px (+2px)
+                        'xl':   ['1.375rem', { lineHeight: '1.85rem' }], // 20px -> 22px (+2px)
+                        '2xl':  ['1.625rem', { lineHeight: '2.1rem' }],  // 24px -> 26px (+2px)
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .text-\[11px\] { font-size: 13px !important; line-height: 1.25rem !important; }
+        body { font-family: 'Inter', sans-serif; background: #070914; color: #f8fafc; }
+        .bg-mesh {
+            background: radial-gradient(ellipse at 20% 40%, rgba(99,102,241,0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.10) 0%, transparent 55%),
+                        linear-gradient(160deg, #060812 0%, #0d1029 45%, #07091a 100%);
+        }
+        .glass-card {
+            background: rgba(13, 17, 38, 0.82);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+        }
+        .email-preview {
+            background: rgba(8, 11, 28, 0.9);
+            border: 1px solid rgba(71, 85, 105, 0.35);
+            font-family: 'Inter', monospace;
+        }
+        .option-label {
+            transition: all 0.2s ease;
+            border: 1.5px solid rgba(71, 85, 105, 0.35);
+            background: rgba(20, 26, 58, 0.5);
+            cursor: pointer;
+        }
+        .option-label:hover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.12);
+            transform: translateX(4px);
+        }
+        .option-radio:checked + .option-content {
+            color: #ffffff;
+        }
+        .option-label:has(.option-radio:checked) {
+            border-color: #818cf8;
+            background: rgba(99, 102, 241, 0.22);
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 60%, #7c3aed 100%);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99,102,241,0.6);
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh theme-quiz min-h-screen py-2 lg:py-2 px-4 md:px-6 lg:flex lg:items-start relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <div class="w-[96%] lg:w-[92%] max-w-[1600px] mx-auto relative z-10">
+
+        <!-- Top Navigation Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <a href="{{ url_for('dashboard.customer_dashboard') }}" class="back-dash-btn inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Return to Dashboard
+            </a>
+            <div class="flex items-center gap-2.5">
+                <a href="{{ url_for('awareness.quiz_history') }}" class="awareness-btn-secondary px-4 py-1.5 rounded-xl text-sm font-bold">
+                    History
+                </a>
+                <a href="{{ url_for('awareness.educational_materials') }}" class="awareness-btn-secondary px-4 py-1.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Study Guide & Red Flags
+                </a>
+                {% if best_quiz %}
+                <span class="px-4 py-1.5 rounded-xl text-sm font-mono font-bold text-emerald-400"
+                      style="background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25);">
+                    Best: {{ best_quiz.score }}/{{ best_quiz.total_questions }}
+                </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quiz Form -->
+        <form method="POST" action="{{ url_for('awareness.submit_quiz') }}" id="quiz-form" novalidate>
+
+            <!-- Unified Compact Title + Progress & Quick-Jump Bar -->
+            <div class="glass-card rounded-2xl px-4 py-2 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                             style="background: linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.3)); border: 1px solid rgba(99,102,241,0.4);">
+                            <svg class="w-4 h-4 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-black text-white tracking-tight">Phishing Awareness & Assessment Quiz</h1>
+                        <span class="text-slate-600 hidden sm:inline">|</span>
+                        <span id="quiz-progress-label" class="text-sm font-extrabold text-indigo-300">Question 1 of {{ questions|length }}</span>
+                        <span id="quiz-answered-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold text-indigo-300 bg-indigo-500/15 border border-indigo-400/30">0 / {{ questions|length }} Answered</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1" id="quiz-step-dots">
+                        {% for q in questions %}
+                        <button type="button" data-step="{{ loop.index0 }}"
+                                class="quiz-step-pill w-7 h-7 rounded-lg text-xs font-bold transition-all bg-slate-800/80 text-slate-300 border border-slate-700/60 hover:border-indigo-400">
+                            {{ loop.index }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-800/80 overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 10%; background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);"></div>
+                </div>
+            </div>
+
+            <div id="quiz-cards-container">
+                {% for q in questions %}
+                <div class="glass-card rounded-2xl p-3.5 quiz-question-card {% if not loop.first %}hidden{% endif %}" id="card-q{{ q.id }}" data-index="{{ loop.index0 }}" data-qid="{{ q.id }}">
+
+                    <!-- Question Number & Category -->
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black text-white"
+                                  style="background: linear-gradient(135deg,#4f46e5,#7c3aed);">
+                                {{ q.id }}
+                            </span>
+                            <span class="text-sm font-extrabold text-white uppercase tracking-wider">Scenario #{{ q.id }}</span>
+                        </div>
+                        <span class="px-3 py-0.5 rounded-full text-xs font-bold text-indigo-300"
+                              style="background: rgba(99,102,241,0.14); border: 1px solid rgba(99,102,241,0.30);">
+                            {{ q.category }}
+                        </span>
+                    </div>
+
+                    <!-- 2-Column Split: Email Preview (Left) + Question & Options (Right) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                        <!-- Simulated Email Box (Left - Full Email Visible Without Scrolling) -->
+                        <div class="lg:col-span-6 email-preview rounded-2xl p-3.5 flex flex-col justify-between">
+                            <div>
+                                <div class="space-y-1 border-b border-slate-800 pb-2 mb-2 text-sm text-slate-400">
+                                    <div class="flex items-start">
+                                        <span class="w-20 font-semibold text-slate-500 shrink-0">From:</span>
+                                        <span class="text-slate-100 font-mono select-all break-all">{{ q.sender }}</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <span class="w-20 font-semibold text-slate-500 shrink-0">Subject:</span>
+                                        <span class="text-white font-bold select-all">{{ q.subject }}</span>
+                                    </div>
+                                </div>
+                                <!-- Email Body -->
+                                <div class="text-slate-200 whitespace-pre-line leading-snug font-sans text-sm">
+                                    {{ q.body }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question Prompt & Options (Right - Full Height Balanced Layout) -->
+                        <div class="lg:col-span-6 flex flex-col justify-between py-0.5">
+                            <p class="text-xl font-extrabold text-white mb-3 leading-snug">
+                                {{ q.question }}
+                            </p>
+
+                            <div class="space-y-2.5 flex-1 flex flex-col justify-center">
+                                {% for opt in q.options %}
+                                <label class="option-label flex items-start gap-3.5 px-4 py-3 rounded-xl block">
+                                    <input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}" class="option-radio w-4 h-4 mt-1.5 shrink-0 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="option-content text-base text-slate-100 leading-snug font-medium">{{ opt }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Inline Validation Hint -->
+            <div id="quiz-validation-msg" class="hidden mt-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-amber-950/60 border border-amber-500/40 text-amber-300"></div>
+
+            <!-- Step Navigation & Submit Bar -->
+            <div class="mt-2 px-4 py-2 glass-card rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="btn-quiz-prev"
+                        class="back-dash-btn inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                        style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);" disabled>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Previous
+                </button>
+
+                <span id="quiz-step-hint" class="text-xs sm:text-sm text-slate-400 font-medium text-center">
+                    Select an answer, then click Next
+                </span>
+
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-quiz-next"
+                            class="awareness-btn-primary px-7 py-2.5 rounded-xl font-black text-sm flex items-center gap-2 whitespace-nowrap">
+                        Next
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <button type="submit" id="btn-quiz-submit"
+                            class="hidden awareness-btn-primary px-7 py-2.5 rounded-xl font-black text-sm flex items-center gap-2 whitespace-nowrap">
+                        Submit Quiz & View Results
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+    (function () {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.quiz-question-card'));
+        var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.quiz-step-pill'));
+        var prevBtn = document.getElementById('btn-quiz-prev');
+        var nextBtn = document.getElementById('btn-quiz-next');
+        var submitBtn = document.getElementById('btn-quiz-submit');
+        var progressLabel = document.getElementById('quiz-progress-label');
+        var answeredBadge = document.getElementById('quiz-answered-badge');
+        var progressBar = document.getElementById('quiz-progress-bar');
+        var stepHint = document.getElementById('quiz-step-hint');
+        var valMsg = document.getElementById('quiz-validation-msg');
+        var form = document.getElementById('quiz-form');
+        var total = cards.length;
+        var current = 0;
+
+        if (!total) return;
+
+        function isCardAnswered(idx) {
+            var qid = cards[idx].getAttribute('data-qid');
+            return !!document.querySelector('input[name="q_' + qid + '"]:checked');
+        }
+
+        function updateUI() {
+            var answeredCount = 0;
+            cards.forEach(function (card, idx) {
+                card.classList.toggle('hidden', idx !== current);
+                var answered = isCardAnswered(idx);
+                if (answered) answeredCount++;
+
+                var pill = stepBtns[idx];
+                if (pill) {
+                    pill.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-400', 'ring-2', 'ring-indigo-400/50', 'bg-emerald-600', 'border-emerald-400');
+                    if (idx === current) {
+                        pill.classList.add('bg-indigo-600', 'text-white', 'border-indigo-400', 'ring-2', 'ring-indigo-400/50');
+                    } else if (answered) {
+                        pill.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+                    }
+                }
+            });
+
+            progressLabel.textContent = 'Question ' + (current + 1) + ' of ' + total;
+            answeredBadge.textContent = answeredCount + ' / ' + total + ' Answered';
+            progressBar.style.width = Math.round(((current + 1) / total) * 100) + '%';
+
+            prevBtn.disabled = (current === 0);
+            var isLast = (current === total - 1);
+            nextBtn.classList.toggle('hidden', isLast);
+            submitBtn.classList.toggle('hidden', !isLast);
+            stepHint.textContent = isLast
+                ? 'Review complete? Click Submit Quiz to see your results'
+                : 'Scenario ' + (current + 1) + ' of ' + total + ' · Click Next to continue';
+        }
+
+        function goTo(idx) {
+            if (idx < 0 || idx >= total) return;
+            valMsg.classList.add('hidden');
+            current = idx;
+            updateUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        prevBtn.addEventListener('click', function () {
+            goTo(current - 1);
+        });
+
+        nextBtn.addEventListener('click', function () {
+            if (!isCardAnswered(current)) {
+                valMsg.textContent = 'Please select an answer for Scenario #' + cards[current].getAttribute('data-qid') + ' before proceeding.';
+                valMsg.classList.remove('hidden');
+                return;
+            }
+            goTo(current + 1);
+        });
+
+        stepBtns.forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                goTo(parseInt(pill.getAttribute('data-step'), 10));
+            });
+        });
+
+        cards.forEach(function (card) {
+            card.addEventListener('change', function () {
+                valMsg.classList.add('hidden');
+                updateUI();
+            });
+        });
+
+        form.addEventListener('submit', function (e) {
+            for (var i = 0; i < total; i++) {
+                if (!isCardAnswered(i)) {
+                    e.preventDefault();
+                    goTo(i);
+                    valMsg.textContent = 'Please answer Scenario #' + cards[i].getAttribute('data-qid') + ' before submitting the quiz.';
+                    valMsg.classList.remove('hidden');
+                    return;
+                }
+            }
+        });
+
+        updateUI();
+    }());
+    </script>
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>
+

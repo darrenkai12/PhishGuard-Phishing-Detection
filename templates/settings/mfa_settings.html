@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFA Settings | PhishGuard Security Platform</title>
+    <meta name="description" content="Configure your multi-factor authentication method on PhishGuard.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontSize: {
+                        'xs':   ['0.875rem', { lineHeight: '1.3rem' }],  // 12px -> 14px (+2px)
+                        'sm':   ['1rem',     { lineHeight: '1.5rem' }],  // 14px -> 16px (+2px)
+                        'base': ['1.125rem', { lineHeight: '1.65rem' }], // 16px -> 18px (+2px)
+                        'lg':   ['1.25rem',  { lineHeight: '1.75rem' }], // 18px -> 20px (+2px)
+                        'xl':   ['1.375rem', { lineHeight: '1.85rem' }], // 20px -> 22px (+2px)
+                        '2xl':  ['1.625rem', { lineHeight: '2.1rem' }],  // 24px -> 26px (+2px)
+                        '3xl':  ['2rem',     { lineHeight: '2.35rem' }], // 30px -> 32px (+2px)
+                        '4xl':  ['2.375rem', { lineHeight: '2.6rem' }],  // 36px -> 38px (+2px)
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.55s cubic-bezier(0.16,1,0.3,1)',
+                        'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(28px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        glowPulse: { '0%,100%': { opacity: '0.15' }, '50%': { opacity: '0.3' } },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-mesh {
+            background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.12) 0%, transparent 58%),
+                        radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.10) 0%, transparent 52%),
+                        linear-gradient(160deg, #060812 0%, #0d1029 45%, #07091a 100%);
+        }
+        .glass-card {
+            background: linear-gradient(165deg, rgba(16, 20, 46, 0.86) 0%, rgba(9, 12, 28, 0.92) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(139, 92, 246, 0.26);
+            box-shadow: 0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .orb {
+            position: fixed; border-radius: 50%;
+            filter: blur(90px); pointer-events: none;
+            animation: floatOrb 9s ease-in-out infinite;
+        }
+        @keyframes floatOrb {
+            0%,100% { transform: translateY(0px) scale(1); }
+            50%      { transform: translateY(-22px) scale(1.04); }
+        }
+        .cyber-mesh {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background-image:
+                linear-gradient(rgba(99,102,241,0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.045) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: cyberMeshPulse 10s ease-in-out infinite;
+        }
+        @keyframes cyberMeshPulse {
+            0%, 100% { opacity: 0.4; }
+            50%       { opacity: 1; }
+        }
+        .entrance-item {
+            opacity: 0;
+            animation: entranceFadeUp 0.65s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        @keyframes entranceFadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .method-card {
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1.5px solid rgba(139, 92, 246, 0.24);
+        }
+        .method-card:hover {
+            border-color: rgba(139, 92, 246, 0.45);
+            transform: translateY(-2px);
+        }
+        @keyframes activeMethodBreathe {
+            0%, 100% {
+                border-color: rgba(34, 197, 94, 0.45);
+                box-shadow: 0 24px 60px rgba(2, 4, 18, 0.6), 0 0 22px rgba(34, 197, 94, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+            }
+            25%, 75% {
+                border-color: rgba(74, 222, 128, 0.65);
+                box-shadow: 0 26px 64px rgba(2, 4, 18, 0.65), 0 0 38px rgba(34, 197, 94, 0.24), 0 0 72px rgba(16, 185, 129, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            }
+            50% {
+                border-color: rgba(134, 239, 172, 0.85);
+                box-shadow: 0 28px 68px rgba(2, 4, 18, 0.7), 0 0 54px rgba(34, 197, 94, 0.36), 0 0 100px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            }
+        }
+        .method-card.active {
+            border-color: rgba(34, 197, 94, 0.55);
+            animation: activeMethodBreathe 6.5s linear infinite;
+        }
+        .btn-action {
+            transition: transform 0.18s ease, box-shadow 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .btn-action:hover { transform: translateY(-2px); }
+        .btn-action:active { transform: scale(0.96); }
+
+        /* GEOMETRIC STORM 2.0 */
+        .geo-storm { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .geo-shape { position: absolute; will-change: transform; opacity: 0.28; }
+        .geo-shape > svg { display: block; will-change: transform; filter: drop-shadow(0 0 10px rgba(168,85,247,0.45)); }
+        @keyframes gsRotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        @keyframes gsDrift1  { 0%{transform:translate(0,0)} 100%{transform:translate(12vw,8vh)}    }
+        @keyframes gsDrift2  { 0%{transform:translate(0,0)} 100%{transform:translate(-10vw,12vh)}  }
+        @keyframes gsDrift3  { 0%{transform:translate(0,0)} 100%{transform:translate(8vw,-10vh)}   }
+        @keyframes gsDrift4  { 0%{transform:translate(0,0)} 100%{transform:translate(-14vw,-8vh)}  }
+        @keyframes gsDrift5  { 0%{transform:translate(0,0)} 100%{transform:translate(-16vw,6vh)}   }
+        @keyframes gsDrift6  { 0%{transform:translate(0,0)} 100%{transform:translate(10vw,-14vh)}  }
+        @keyframes gsDrift7  { 0%{transform:translate(0,0)} 100%{transform:translate(18vw,-6vh)}   }
+        @keyframes gsDrift8  { 0%{transform:translate(0,0)} 100%{transform:translate(-8vw,16vh)}   }
+        @keyframes gsDrift9  { 0%{transform:translate(0,0)} 100%{transform:translate(6vw,10vh)}    }
+        @keyframes gsDrift10 { 0%{transform:translate(0,0)} 100%{transform:translate(-12vw,-16vh)} }
+        @keyframes gsDrift11 { 0%{transform:translate(0,0)} 100%{transform:translate(14vw,8vh)}    }
+        @keyframes gsDrift12 { 0%{transform:translate(0,0)} 100%{transform:translate(-6vw,-12vh)}  }
+        @keyframes gsDrift13 { 0%{transform:translate(0,0)} 100%{transform:translate(10vw,14vh)}   }
+        .gs1  { left:8%;   top:12%; animation:gsDrift1  12s linear 0s   infinite alternate; }
+        .gs2  { left:22%;  top:65%; animation:gsDrift2  10s linear -3s  infinite alternate; }
+        .gs3  { left:75%;  top:20%; animation:gsDrift3  14s linear -6s  infinite alternate; }
+        .gs4  { left:55%;  top:80%; animation:gsDrift4  16s linear -2s  infinite alternate; }
+        .gs5  { left:88%;  top:45%; animation:gsDrift5  18s linear -5s  infinite alternate; }
+        .gs6  { left:35%;  top:30%; animation:gsDrift6  11s linear -8s  infinite alternate; }
+        .gs7  { left:15%;  top:85%; animation:gsDrift7  13s linear -1s  infinite alternate; }
+        .gs8  { left:65%;  top:10%; animation:gsDrift8  20s linear -7s  infinite alternate; }
+        .gs9  { left:42%;  top:55%; animation:gsDrift9  15s linear -10s infinite alternate; }
+        .gs10 { left:90%;  top:75%; animation:gsDrift10 12s linear -4s  infinite alternate; }
+        .gs11 { left:5%;   top:45%; animation:gsDrift11 17s linear -9s  infinite alternate; }
+        .gs12 { left:78%;  top:58%; animation:gsDrift12 10s linear -2s  infinite alternate; }
+        .gs13 { left:48%;  top:15%; animation:gsDrift13 19s linear -6s  infinite alternate; }
+
+        /* Presbyopia-friendly contrast & +2px arbitrary class overrides */
+        .text-\[10px\] { font-size: 12px !important; line-height: 1.15rem !important; }
+        .text-slate-600 { color: #94a3b8 !important; }
+        .text-slate-500 { color: #cbd5e1 !important; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}">
+</head>
+
+<body class="bg-mesh min-h-screen font-sans flex flex-col items-center justify-center relative overflow-y-auto overflow-x-hidden py-8">
+
+    <div class="cyber-mesh" aria-hidden="true"></div>
+    <div class="geo-storm" aria-hidden="true">
+        <div class="geo-shape gs1"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="animation:gsRotate 7s linear infinite;"><rect x="1" y="1" width="78" height="78" rx="4" stroke="#a855f7" stroke-width="2"/></svg></div>
+        <div class="geo-shape gs2"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" style="animation:gsRotate 5s linear infinite;"><polygon points="35,1 1,69 69,69" stroke="#22c55e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs3"><svg width="90" height="90" viewBox="0 0 90 90" fill="none" style="animation:gsRotate 9s linear infinite;"><polygon points="84,22 84,68 45,90 6,68 6,22 45,0" stroke="#a855f7" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs4"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" style="animation:gsRotate 11s linear infinite;"><rect x="1" y="1" width="118" height="118" rx="6" stroke="#22c55e" stroke-width="2"/></svg></div>
+        <div class="geo-shape gs5"><svg width="100" height="100" viewBox="0 0 100 100" fill="none" style="animation:gsRotate 6s linear infinite;"><polygon points="50,1 1,99 99,99" stroke="#a855f7" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs6"><svg width="75" height="75" viewBox="0 0 75 75" fill="none" style="animation:gsRotate 8s linear infinite;"><polygon points="70,19 70,56 37,75 5,56 5,19 37,0" stroke="#22c55e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs7"><svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="animation:gsRotate 5s linear infinite;"><rect x="1" y="1" width="58" height="58" rx="3" stroke="#a855f7" stroke-width="2"/></svg></div>
+        <div class="geo-shape gs8"><svg width="140" height="140" viewBox="0 0 140 140" fill="none" style="animation:gsRotate 12s linear infinite;"><polygon points="70,1 1,139 139,139" stroke="#22c55e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs9"><svg width="110" height="110" viewBox="0 0 110 110" fill="none" style="animation:gsRotate 7s linear infinite;"><polygon points="103,27 103,82 55,110 7,82 7,27 55,0" stroke="#a855f7" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs10"><svg width="90" height="90" viewBox="0 0 90 90" fill="none" style="animation:gsRotate 10s linear infinite;"><rect x="1" y="1" width="88" height="88" rx="4" stroke="#22c55e" stroke-width="2"/></svg></div>
+        <div class="geo-shape gs11"><svg width="65" height="65" viewBox="0 0 65 65" fill="none" style="animation:gsRotate 6s linear infinite;"><polygon points="32,1 1,64 64,64" stroke="#a855f7" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs12"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="animation:gsRotate 9s linear infinite;"><polygon points="75,20 75,60 40,80 5,60 5,20 40,0" stroke="#22c55e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div class="geo-shape gs13"><svg width="160" height="160" viewBox="0 0 160 160" fill="none" style="animation:gsRotate 11s linear infinite;"><rect x="1" y="1" width="158" height="158" rx="8" stroke="#a855f7" stroke-width="2"/></svg></div>
+    </div>
+
+    <div class="orb animate-glow-pulse" style="width:520px;height:520px;background:radial-gradient(circle,rgba(99,102,241,1),transparent);top:-12%;left:-10%;z-index:1;"></div>
+    <div class="orb animate-glow-pulse" style="width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,1),transparent);bottom:-12%;right:-8%;animation-delay:-4.5s;z-index:1;"></div>
+
+    <div class="w-full max-w-5xl px-4 md:px-8 py-6 z-10">
+
+        <!-- Header -->
+        <div class="text-center mb-7 entrance-item" style="animation-delay: 0.05s;">
+            <div class="relative inline-flex items-center justify-center mb-4">
+                <div class="relative flex items-center justify-center w-16 h-16 rounded-2xl"
+                     style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1e1b4b 100%);
+                            box-shadow: 0 0 0 1px rgba(139,92,246,0.35), 0 0 36px rgba(139,92,246,0.3);">
+                    <svg class="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-2xl font-extrabold text-white tracking-tight">MFA Settings</h1>
+            <p class="text-slate-300 text-sm mt-1.5">Choose how you verify your identity when logging in</p>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-5 px-4 py-3.5 rounded-xl text-sm font-medium flex items-start gap-3 entrance-item
+                        {% if category == 'success' %} bg-emerald-950/60 border border-emerald-500/40 text-emerald-300
+                        {% elif category == 'danger' %} bg-red-950/60 border border-red-500/40 text-red-300
+                        {% elif category == 'warning' %} bg-amber-950/60 border border-amber-500/40 text-amber-300
+                        {% else %} bg-blue-950/60 border border-blue-500/40 text-blue-300 {% endif %}"
+                        style="animation-delay: 0.1s;">
+                        {% if category == 'success' %}
+                            <svg class="w-5 h-5 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                        {% else %}
+                            <svg class="w-5 h-5 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                        {% endif %}
+                        <p class="text-xs">{{ message }}</p>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- MFA Method Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch entrance-item" style="animation-delay: 0.15s;">
+
+            <!-- Email OTP Card -->
+            <div class="glass-card method-card rounded-2xl p-7 md:p-8 flex flex-col justify-between {% if current_method == 'otp' %}active{% endif %}">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+                         style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+                        <svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center flex-wrap gap-2 mb-2">
+                            <h3 class="text-white font-bold text-base">Email OTP</h3>
+                            {% if current_method == 'otp' %}
+                                <span class="px-2.5 py-0.5 rounded-full text-[12px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            A 6-digit verification code is sent to your registered email address every time you log in. Valid for 5 minutes.
+                        </p>
+                    </div>
+                </div>
+                {% if current_method != 'otp' %}
+                    <form method="POST" action="{{ url_for('mfa_settings.switch_to_otp') }}" class="mt-6 pt-4 border-t border-slate-800/70">
+                        <button type="submit" class="btn-action w-full px-4 py-2.5 rounded-xl text-xs font-bold text-indigo-200 bg-indigo-500/20 border border-indigo-500/40 hover:bg-indigo-500/30 hover:shadow-lg hover:shadow-indigo-500/20">
+                            Switch to Email OTP
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+
+            <!-- Google Authenticator Card -->
+            <div class="glass-card method-card rounded-2xl p-7 md:p-8 flex flex-col justify-between {% if current_method == 'totp' %}active{% endif %}">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
+                         style="background: linear-gradient(135deg, #052e16, #14532d);">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center flex-wrap gap-2 mb-2">
+                            <h3 class="text-white font-bold text-base">Google Authenticator</h3>
+                            {% if current_method == 'totp' %}
+                                <span class="px-2.5 py-0.5 rounded-full text-[12px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            Use the Google Authenticator app on your phone to generate a time-based 6-digit code. Works offline, refreshes every 30 seconds.
+                        </p>
+                    </div>
+                </div>
+                {% if current_method != 'totp' %}
+                    <div class="mt-6 pt-4 border-t border-slate-800/70">
+                        <a href="{{ url_for('mfa_settings.enable_totp') }}"
+                           class="btn-action block w-full text-center px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-200 bg-emerald-500/20 border border-emerald-500/40 hover:bg-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/20">
+                            Enable Google Authenticator
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Back to Dashboard -->
+        <div class="mt-8 text-center entrance-item" style="animation-delay: 0.25s;">
+            {% if user_role == 'admin' or user_role == 'staff' %}
+                <a href="{{ url_for('admin.admin_dashboard') }}"
+                   class="back-dash-btn px-5 py-2.5 rounded-xl text-slate-200 hover:text-white text-sm font-bold transition-all inline-flex items-center gap-2"
+                   style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+            {% else %}
+                <a href="{{ url_for('dashboard.customer_dashboard') }}"
+                   class="back-dash-btn px-5 py-2.5 rounded-xl text-slate-200 hover:text-white text-sm font-bold transition-all inline-flex items-center gap-2"
+                   style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+            {% endif %}
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Python compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Local SQLite database & logs (never push user data/logs)
+*.db
+*.sqlite3
+logs/*
+!logs/.gitkeep
+
+# Large intermediate dataset / preprocessed cache (too large for Git)
+datasets/*.csv
+ml_models/processed_data.pkl
+
+# Local environment secrets
+.env
+
+# IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Export temp files & personal presentation PDFs
+exports/
+*_Presentation_Notes.pdf

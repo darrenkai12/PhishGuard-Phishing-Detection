@@ -1,0 +1,212 @@
+/* ==========================================================================
+   PhishGuard Awareness & Training Suite — Animated Cybersecurity Background
+   Distinct radar/security-motif ambient layer for Study Guide, Quiz, History & Result.
+   Supports both Dark Mode (default) and Light Mode (body.light-mode).
+   ========================================================================== */
+
+.awareness-bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* ── Subtle Pulsing Cyber Dot + Grid Matrix ── */
+.awareness-hex-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(99, 102, 241, 0.22) 1px, transparent 1px),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px, 56px 56px, 56px 56px;
+    animation: awarenessGridPulse 5.6s ease-in-out infinite;
+}
+@keyframes awarenessGridPulse {
+    0%, 100% { opacity: 0.48; }
+    50%      { opacity: 0.88; }
+}
+
+/* ── Soft Vertical Cyber Scan Sweep ── */
+.awareness-scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.08) 50%, transparent 100%);
+    animation: awarenessScanSweep 8.5s linear infinite;
+}
+@keyframes awarenessScanSweep {
+    0%   { transform: translateY(-160px); }
+    100% { transform: translateY(105vh); }
+}
+
+/* ── Ambient Breathing Orbs ── */
+.awareness-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    animation: awarenessOrbFloat 6.8s ease-in-out infinite;
+}
+.awareness-orb-1 {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.26), transparent 70%);
+}
+.awareness-orb-2 {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    right: -110px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.22), transparent 70%);
+    animation-delay: -3.4s;
+}
+@keyframes awarenessOrbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(36px, -42px) scale(1.09); }
+}
+
+/* Per-page personality orb accents */
+body.theme-materials .awareness-orb-1 { background: radial-gradient(circle, rgba(14, 165, 233, 0.26), transparent 70%); }
+body.theme-materials .awareness-orb-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%); }
+
+body.theme-quiz .awareness-orb-1 { background: radial-gradient(circle, rgba(139, 92, 246, 0.26), transparent 70%); }
+body.theme-quiz .awareness-orb-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%); }
+
+body.theme-history .awareness-orb-1 { background: radial-gradient(circle, rgba(6, 182, 212, 0.24), transparent 70%); }
+body.theme-history .awareness-orb-2 { background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%); }
+
+body.theme-result .awareness-orb-1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.24), transparent 70%); }
+body.theme-result .awareness-orb-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%); }
+
+/* ── Expanding Cyber Water-Ripple Pulse Rings ── */
+.awareness-radar {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.8px solid rgba(56, 189, 248, 0.34);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.16);
+    animation: awarenessRadarPulse 4.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.awareness-radar.ar1 { width: 300px; height: 300px; top: 5%; right: 2%; }
+.awareness-radar.ar2 { width: 300px; height: 300px; top: 5%; right: 2%; animation-delay: -2.2s; border-color: rgba(139, 92, 246, 0.34); }
+.awareness-radar.ar3 { width: 280px; height: 280px; bottom: 5%; left: 2%; animation-delay: -1.1s; border-color: rgba(16, 185, 129, 0.32); }
+.awareness-radar.ar4 { width: 280px; height: 280px; bottom: 5%; left: 2%; animation-delay: -3.3s; border-color: rgba(56, 189, 248, 0.30); }
+.awareness-radar.ar5 { width: 250px; height: 250px; top: 14%; left: 4%; animation-delay: -0.7s; border-color: rgba(168, 85, 247, 0.28); }
+.awareness-radar.ar6 { width: 320px; height: 320px; bottom: 12%; right: 4%; animation-delay: -2.8s; border-color: rgba(34, 211, 238, 0.30); }
+@keyframes awarenessRadarPulse {
+    0%   { transform: scale(0.35); opacity: 0.68; }
+    100% { transform: scale(2.15); opacity: 0; }
+}
+
+/* ── Floating Security Wireframe Icons (outer margins so center stays clean) ── */
+.awareness-floater {
+    position: absolute;
+    opacity: 0.48;
+    will-change: transform;
+}
+.awareness-floater > svg {
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.48));
+}
+@keyframes afDriftA {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(38px, -48px) rotate(14deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes afDriftB {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(-42px, 44px) rotate(-14deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+.af1 { left: 3%;   top: 14%;  animation: afDriftA 5.6s ease-in-out infinite; }
+.af2 { right: 3.5%; top: 18%; animation: afDriftB 6.8s ease-in-out -1.2s infinite; }
+.af3 { left: 4%;   top: 48%;  animation: afDriftB 7.5s ease-in-out -2.5s infinite; }
+.af4 { right: 4%;  top: 52%;  animation: afDriftA 6.2s ease-in-out -1.8s infinite; }
+.af5 { left: 2.5%; bottom: 14%; animation: afDriftA 8.1s ease-in-out -3.8s infinite; }
+.af6 { right: 3%;  bottom: 16%; animation: afDriftB 5.9s ease-in-out -0.6s infinite; }
+
+@media (max-width: 1024px) {
+    .awareness-floater { opacity: 0.22; }
+    .awareness-radar { opacity: 0.60; }
+}
+
+/* ── Light Mode Adaptations ── */
+body.light-mode .awareness-hex-grid {
+    background-image:
+        radial-gradient(rgba(99, 102, 241, 0.22) 1px, transparent 1px),
+        linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+}
+body.light-mode .awareness-scan-beam {
+    background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.08) 50%, transparent 100%);
+}
+body.light-mode .awareness-orb {
+    opacity: 0.45;
+}
+body.light-mode .awareness-radar {
+    border-color: rgba(79, 70, 229, 0.34);
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.16);
+}
+body.light-mode .awareness-radar.ar2 { border-color: rgba(8, 145, 178, 0.34); }
+body.light-mode .awareness-radar.ar3 { border-color: rgba(5, 150, 105, 0.32); }
+body.light-mode .awareness-radar.ar4 { border-color: rgba(37, 99, 235, 0.30); }
+body.light-mode .awareness-radar.ar5 { border-color: rgba(124, 58, 237, 0.30); }
+body.light-mode .awareness-radar.ar6 { border-color: rgba(6, 182, 212, 0.32); }
+body.light-mode .awareness-floater {
+    opacity: 0.56;
+}
+body.light-mode .awareness-floater > svg {
+    filter: drop-shadow(0 2px 10px rgba(79, 70, 229, 0.26));
+}
+
+/* ── Unified Awareness Suite Buttons (Study Guide, Quiz, History, Result) ── */
+.awareness-btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 52%, #0ea5e9 100%);
+    color: #ffffff !important;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.38);
+    transition: all 0.22s ease;
+}
+.awareness-btn-primary:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.56);
+    color: #ffffff !important;
+}
+.awareness-btn-secondary {
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.34);
+    color: #e0e7ff;
+    transition: all 0.22s ease;
+}
+.awareness-btn-secondary:hover {
+    background: rgba(99, 102, 241, 0.28);
+    border-color: rgba(165, 180, 252, 0.65);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+body.light-mode .awareness-btn-primary,
+body.light-mode .awareness-btn-primary * {
+    color: #ffffff !important;
+}
+body.light-mode .awareness-btn-primary {
+    background: linear-gradient(135deg, #4338ca 0%, #4f46e5 52%, #0284c7 100%) !important;
+    border-color: rgba(79, 70, 229, 0.45) !important;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28) !important;
+}
+body.light-mode .awareness-btn-primary:hover {
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.40) !important;
+}
+body.light-mode .awareness-btn-secondary {
+    background: rgba(238, 242, 255, 0.94) !important;
+    border: 1px solid rgba(99, 102, 241, 0.38) !important;
+    color: #312e81 !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
+}
+body.light-mode .awareness-btn-secondary:hover {
+    background: rgba(224, 231, 255, 1) !important;
+    border-color: rgba(79, 70, 229, 0.65) !important;
+    color: #1e1b4b !important;
+}

@@ -1,0 +1,401 @@
+/* ==========================================================================
+   PhishGuard MFA Security Vault — Quantum Zero-Trust Animated Background
+   Designed for /auth/mfa_totp (emerald-cyan) and /auth/mfa (indigo-violet).
+   Pure CSS + SVG 60fps animations; zero interference with form controls.
+   Supports both Dark Mode (default) and Light Mode (body.light-mode).
+   ========================================================================== */
+
+:root {
+    --mfa-c1: #34d399;
+    --mfa-c2: #22d3ee;
+    --mfa-c3: #818cf8;
+    --mfa-ring-opacity: 0.34;
+    --mfa-hud-bg: rgba(10, 15, 36, 0.56);
+    --mfa-hud-border: rgba(52, 211, 153, 0.28);
+    --mfa-hud-title: #e2e8f0;
+    --mfa-hud-sub: #94a3b8;
+    --mfa-hud-shadow: 0 18px 45px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.mfa-theme-otp {
+    --mfa-c1: #818cf8;
+    --mfa-c2: #c084fc;
+    --mfa-c3: #38bdf8;
+    --mfa-hud-border: rgba(139, 92, 246, 0.30);
+}
+
+body.mfa-theme-totp {
+    --mfa-c1: #10b981;
+    --mfa-c2: #06b6d4;
+    --mfa-c3: #6366f1;
+    --mfa-hud-border: rgba(16, 185, 129, 0.30);
+}
+
+/* Light Mode high-clarity crystal glass tuning */
+body.light-mode {
+    --mfa-ring-opacity: 0.48;
+    --mfa-hud-bg: rgba(255, 255, 255, 0.68);
+    --mfa-hud-title: #0f172a;
+    --mfa-hud-sub: #475569;
+    --mfa-hud-shadow: 0 14px 36px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body.light-mode.mfa-theme-totp {
+    --mfa-c1: #059669;
+    --mfa-c2: #0891b2;
+    --mfa-c3: #4f46e5;
+    --mfa-hud-border: rgba(5, 150, 105, 0.30);
+}
+
+body.light-mode.mfa-theme-otp {
+    --mfa-c1: #4f46e5;
+    --mfa-c2: #7c3aed;
+    --mfa-c3: #0284c7;
+    --mfa-hud-border: rgba(79, 70, 229, 0.28);
+}
+
+/* ── Fullscreen Stage Container ── */
+.mfa-cyber-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* ── Ambient Aurora Horizon Glows ── */
+.mfa-aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(105px);
+    opacity: 0.24;
+    will-change: transform;
+}
+
+body.light-mode .mfa-aurora {
+    opacity: 0.32;
+}
+
+.mfa-aurora-left {
+    width: 560px;
+    height: 560px;
+    top: 12%;
+    left: -140px;
+    background: radial-gradient(circle, var(--mfa-c1) 0%, transparent 68%);
+    animation: mfaAuroraDriftA 11s ease-in-out infinite alternate;
+}
+
+.mfa-aurora-right {
+    width: 600px;
+    height: 600px;
+    bottom: -120px;
+    right: -130px;
+    background: radial-gradient(circle, var(--mfa-c3) 0%, transparent 68%);
+    animation: mfaAuroraDriftB 13s ease-in-out infinite alternate;
+}
+
+@keyframes mfaAuroraDriftA {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(48px, -34px) scale(1.12); }
+}
+
+@keyframes mfaAuroraDriftB {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-52px, -38px) scale(1.1); }
+}
+
+/* ── Laser Cyber Scan Beam ── */
+.mfa-scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 180px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, var(--mfa-c2) 10%, transparent) 60%,
+        color-mix(in srgb, var(--mfa-c1) 24%, transparent) 97%,
+        var(--mfa-c1) 100%
+    );
+    opacity: 0.35;
+    animation: mfaLaserSweep 8.5s linear infinite;
+}
+
+body.light-mode .mfa-scan-beam {
+    opacity: 0.22;
+}
+
+@keyframes mfaLaserSweep {
+    0%   { transform: translateY(-200px); }
+    100% { transform: translateY(108vh); }
+}
+
+/* ── Centered Concentric Cryptographic Vault Rings (Behind Card) ── */
+.mfa-vault-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 820px;
+    height: 820px;
+    transform: translate(-50%, -50%);
+    opacity: 0.85;
+}
+
+.mfa-vault-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.vault-ring-cw {
+    transform-origin: 410px 410px;
+    animation: vaultSpinCW 48s linear infinite;
+}
+
+.vault-ring-ccw {
+    transform-origin: 410px 410px;
+    animation: vaultSpinCCW 34s linear infinite;
+}
+
+.vault-ring-fast {
+    transform-origin: 410px 410px;
+    animation: vaultSpinCW 22s linear infinite;
+}
+
+@keyframes vaultSpinCW {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes vaultSpinCCW {
+    from { transform: rotate(360deg); }
+    to   { transform: rotate(0deg); }
+}
+
+/* ── Corner Cyber Circuit Constellations (SVG Lines + Flowing Pulses) ── */
+.mfa-circuit-left,
+.mfa-circuit-right {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    opacity: 0.55;
+}
+
+body.light-mode .mfa-circuit-left,
+body.light-mode .mfa-circuit-right {
+    opacity: 0.65;
+}
+
+.mfa-circuit-left {
+    bottom: -20px;
+    left: -10px;
+}
+
+.mfa-circuit-right {
+    top: -10px;
+    right: -10px;
+}
+
+.circuit-pulse-path {
+    stroke-dasharray: 28 180;
+    animation: circuitFlow 4.2s linear infinite;
+}
+
+.circuit-pulse-path-slow {
+    stroke-dasharray: 20 140;
+    animation: circuitFlow 6.4s linear infinite reverse;
+}
+
+@keyframes circuitFlow {
+    from { stroke-dashoffset: 208; }
+    to   { stroke-dashoffset: 0; }
+}
+
+/* ── Floating Cyber HUD Telemetry Cards (Wide Desktop Flanks) ── */
+.mfa-hud-panel {
+    position: absolute;
+    width: 245px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--mfa-hud-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--mfa-hud-border);
+    box-shadow: var(--mfa-hud-shadow);
+}
+
+.mfa-hud-lt {
+    top: 16%;
+    left: 4%;
+    animation: hudFloatA 6.2s ease-in-out infinite;
+}
+
+.mfa-hud-lb {
+    bottom: 13%;
+    left: 5%;
+    width: 230px;
+    animation: hudFloatB 7.1s ease-in-out infinite;
+}
+
+.mfa-hud-rt {
+    top: 15%;
+    right: 4%;
+    animation: hudFloatB 6.8s ease-in-out infinite;
+}
+
+.mfa-hud-rb {
+    bottom: 14%;
+    right: 5%;
+    width: 235px;
+    animation: hudFloatA 7.4s ease-in-out infinite;
+}
+
+@keyframes hudFloatA {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-10px); }
+}
+
+@keyframes hudFloatB {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(10px); }
+}
+
+.hud-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--mfa-c1);
+}
+
+.hud-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mfa-c1);
+    box-shadow: 0 0 8px var(--mfa-c1);
+    animation: hudDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hudDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.45); opacity: 0.45; }
+}
+
+.hud-title {
+    margin-top: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--mfa-hud-title);
+}
+
+.hud-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--mfa-hud-sub);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Equalizer Signal Bars */
+.hud-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 22px;
+    margin-top: 10px;
+}
+
+.hud-bar {
+    flex: 1;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--mfa-c2) 0%, var(--mfa-c1) 100%);
+    opacity: 0.85;
+    animation: hudBarDance 1.5s ease-in-out infinite alternate;
+}
+
+.hud-bar:nth-child(2) { animation-delay: -0.3s; }
+.hud-bar:nth-child(3) { animation-delay: -0.6s; }
+.hud-bar:nth-child(4) { animation-delay: -0.9s; }
+.hud-bar:nth-child(5) { animation-delay: -1.2s; }
+.hud-bar:nth-child(6) { animation-delay: -0.45s; }
+.hud-bar:nth-child(7) { animation-delay: -0.75s; }
+
+@keyframes hudBarDance {
+    0%   { height: 28%; opacity: 0.45; }
+    100% { height: 100%; opacity: 0.95; }
+}
+
+/* Scanning Progress Track */
+.hud-scan-line {
+    position: relative;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mfa-c3) 18%, transparent);
+    overflow: hidden;
+}
+
+.hud-scan-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 45%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--mfa-c2), var(--mfa-c1));
+    animation: hudBarSlide 2.6s ease-in-out infinite;
+}
+
+@keyframes hudBarSlide {
+    0%   { left: -45%; }
+    100% { left: 105%; }
+}
+
+/* Rising Floating Security Micro-Particles */
+.mfa-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--mfa-c1);
+    box-shadow: 0 0 10px var(--mfa-c1);
+    opacity: 0;
+    animation: mfaParticleRise 9s linear infinite;
+}
+
+.mp1 { width: 4px; height: 4px; left: 14%; bottom: -20px; animation-delay: 0s;   animation-duration: 9s; }
+.mp2 { width: 5px; height: 5px; left: 26%; bottom: -20px; animation-delay: -2s;  animation-duration: 11s; background: var(--mfa-c2); }
+.mp3 { width: 3px; height: 3px; left: 37%; bottom: -20px; animation-delay: -5s;  animation-duration: 8s; }
+.mp4 { width: 5px; height: 5px; left: 64%; bottom: -20px; animation-delay: -1s;  animation-duration: 10s; background: var(--mfa-c3); }
+.mp5 { width: 4px; height: 4px; left: 76%; bottom: -20px; animation-delay: -6s;  animation-duration: 12s; background: var(--mfa-c2); }
+.mp6 { width: 6px; height: 6px; left: 88%; bottom: -20px; animation-delay: -3s;  animation-duration: 9.5s; }
+
+@keyframes mfaParticleRise {
+    0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+    15%  { opacity: 0.65; }
+    85%  { opacity: 0.45; }
+    100% { transform: translateY(-105vh) scale(1.1); opacity: 0; }
+}
+
+/* Hide side HUD panels gracefully on tablets/phones or split viewports */
+@media (max-width: 1120px) {
+    .mfa-hud-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .mfa-vault-center {
+        width: 520px;
+        height: 520px;
+        opacity: 0.55;
+    }
+    .mfa-circuit-left,
+    .mfa-circuit-right {
+        width: 260px;
+        height: 260px;
+        opacity: 0.35;
+    }
+}

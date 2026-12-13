@@ -1,0 +1,3 @@
+# 这里存放训练好的机器学习模型文件 / Trained ML model files go here
+# 例如: random_forest_model.pkl, svm_model.pkl, lr_model.pkl (队友 Tang 负责)
+# 这个文件夹已在 .gitignore 中排除 / This folder is excluded from git

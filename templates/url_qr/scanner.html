@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL &amp; QR Scanner | PhishGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lightweight client-side QR decoder (runs 100% in browser; zero image uploaded to server!) -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.9375rem', { lineHeight: '1.4rem' }],   // 15px base
+                        'sm':   ['1.0625rem', { lineHeight: '1.6rem' }],   // 17px base
+                        'base': ['1.1875rem', { lineHeight: '1.75rem' }],  // 19px base
+                        'lg':   ['1.3125rem', { lineHeight: '1.85rem' }],  // 21px base
+                        'xl':   ['1.45rem',   { lineHeight: '2rem' }],     // 23px base
+                        '2xl':  ['1.75rem',   { lineHeight: '2.25rem' }],  // 28px base
+                        '3xl':  ['2.1rem',    { lineHeight: '2.5rem' }],   // 34px base
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse at 18% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 82% 76%, rgba(139, 92, 246, 0.14) 0%, transparent 55%),
+                linear-gradient(160deg, #060812 0%, #0d1029 48%, #07091a 100%);
+            color: #e2e8f0;
+        }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .forensic-card {
+            background: linear-gradient(165deg, rgba(16, 20, 46, 0.88) 0%, rgba(10, 13, 30, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(99, 102, 241, 0.26);
+            border-radius: 1.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .drop-zone {
+            border: 2px dashed rgba(56, 189, 248, 0.45);
+            background: rgba(15, 23, 42, 0.6);
+            transition: all 0.25s ease;
+        }
+        .drop-zone:hover, .drop-zone.drag-over {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.09);
+        }
+        .text-\[10px\] { font-size: 13px !important; line-height: 1.25rem !important; }
+        .text-\[11px\] { font-size: 14px !important; line-height: 1.35rem !important; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}?v=20261128">
+</head>
+<body class="theme-materials min-h-screen antialiased flex flex-col relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-[#0f141f]/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 py-4 sticky top-0 z-40">
+        <div class="w-[96%] lg:w-[88%] max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="{{ '/admin' if user_role in ['admin', 'staff'] else '/dashboard' }}"
+                   class="back-dash-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition"
+                   style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </a>
+                <span class="text-slate-700 hidden sm:inline">|</span>
+                <span class="text-xs font-mono text-cyan-300 font-semibold tracking-wide hidden sm:inline">
+                    PhishGuard / URL &amp; QR Scanner
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-semibold text-slate-200">{{ user_name }}</p>
+                    <p class="text-[11px] font-mono text-slate-400 uppercase">{{ user_role }}</p>
+                </div>
+                <a href="/auth/profile" class="awareness-btn-secondary px-4 py-2 rounded-xl text-sm font-bold transition">
+                    Account
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-[96%] lg:w-[88%] max-w-[1440px] mx-auto px-2 sm:px-4 py-8 space-y-7 relative z-10">
+
+        <!-- Hero Header -->
+        <section class="forensic-card p-6 sm:p-7 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                URL &amp; QR SCANNER
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                URL &amp; QR Code Threat Scanner
+            </h1>
+            <p class="text-sm text-slate-300 max-w-3xl">
+                Check suspicious links and QR codes for brand impersonation, domain typosquatting, and SSL certificate issues.
+            </p>
+        </section>
+
+        <!-- Dual Input Grid: Direct URL (Left) + Browser-Side QR Image Decoder (Right) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Direct URL Input -->
+            <div class="lg:col-span-7 forensic-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+                        Direct URL Inspection
+                    </h2>
+
+                    <div class="space-y-2">
+                        <label for="url-input" class="block text-xs font-mono uppercase text-slate-300 font-semibold">
+                            Website URL
+                        </label>
+                        <input id="url-input" type="text" maxlength="2048"
+                               placeholder="e.g. http://mayban2u-verify.xyz/login or https://www.tarc.edu.my"
+                               class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <label class="inline-flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+                        <input id="chk-live-probe" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-cyan-500">
+                        Verify live DNS &amp; SSL certificate
+                    </label>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <span id="url-status-text" class="text-xs font-mono text-slate-400">Enter any http:// or https:// URL to scan.</span>
+                    <button type="button" id="btn-analyze-url" onclick="triggerUrlScan('url')"
+                            class="btn-primary px-6 py-3 rounded-xl text-sm font-bold text-white shadow-lg transition hover:brightness-110"
+                            style="background: linear-gradient(135deg, #4338ca 0%, #2563eb 55%, #0284c7 100%);">
+                        Analyze URL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Client-Side QR Code Decoder -->
+            <div class="lg:col-span-5 forensic-card p-6 sm:p-7 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-purple-400"></span>
+                            QR Code Scanner
+                        </h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Local Scan
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300">
+                        Upload a QR code image to inspect its link locally in your browser.
+                    </p>
+                </div>
+
+                <label id="qr-drop-zone" for="qr-file-input" class="drop-zone rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer block">
+                    <svg class="w-10 h-10 text-cyan-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                    </svg>
+                    <p class="text-sm font-bold text-white">Drop QR code image (PNG / JPG) or click to scan</p>
+                    <p id="qr-decode-status" class="text-xs font-mono text-slate-400 mt-1.5">
+                        Extracts the link and scans it automatically
+                    </p>
+                    <input id="qr-file-input" type="file" accept="image/*" class="hidden" onchange="decodeQrFile(this.files[0])">
+                </label>
+
+                <canvas id="qr-canvas" class="hidden"></canvas>
+            </div>
+        </section>
+
+        <!-- Inline Error Alert -->
+        <div id="scan-error-box" class="hidden px-5 py-3.5 rounded-xl text-sm font-semibold bg-red-950/75 border border-red-500/45 text-red-200"></div>
+
+        <!-- ===============================================================
+             LIVE RESULT DASHBOARD (POPULATED VIA XSS-SAFE DOM API)
+        =============================================================== -->
+        <section id="url-result-section" class="hidden space-y-6">
+            <!-- Verdict Banner -->
+            <div id="verdict-card" class="forensic-card p-6 sm:p-7 border-l-4 border-l-sky-400">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span id="res-verdict-badge" class="inline-flex items-center whitespace-nowrap px-3.5 py-1 rounded-full text-xs font-mono font-extrabold"></span>
+                            <span id="res-source-badge" class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30"></span>
+                            <span id="res-latency-badge" class="text-xs font-mono text-cyan-300 font-semibold"></span>
+                        </div>
+                        <h3 id="res-hostname" class="text-xl sm:text-2xl font-extrabold text-white break-all"></h3>
+                        <p id="res-full-url" class="text-xs font-mono text-slate-300 break-all"></p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <p class="text-xs font-mono uppercase text-slate-400">URL Risk Score</p>
+                        <p id="res-score" class="text-3xl font-black text-white"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Technical Cards: Typosquatting + Live DNS/SSL -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card 1: Levenshtein Brand Typosquatting -->
+                <div class="forensic-card p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-purple-300 font-bold">Brand Check</span>
+                            <h3 class="text-lg font-bold text-white mt-0.5">Brand Impersonation &amp; Typosquatting</h3>
+                        </div>
+                        <span id="res-typo-badge" class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-mono font-extrabold"></span>
+                    </div>
+                    <p id="res-typo-detail" class="text-sm text-slate-200 leading-relaxed"></p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-xs font-mono text-slate-400">Root Domain / TLD</p>
+                            <p id="res-root-tld" class="text-sm font-mono font-bold text-white mt-1 break-all"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-xs font-mono text-slate-400">Protected Brand Match</p>
+                            <p id="res-brand-match" class="text-sm font-mono font-bold text-sky-300 mt-1 break-all"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: SSRF-Protected Live DNS & SSL Probe -->
+                <div class="forensic-card p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-cyan-300 font-bold">Network Check</span>
+                            <h3 class="text-lg font-bold text-white mt-0.5">DNS &amp; SSL Certificate</h3>
+                        </div>
+                        <span id="res-ssl-badge" class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-mono font-extrabold"></span>
+                    </div>
+                    <p id="res-probe-detail" class="text-sm text-slate-200 leading-relaxed"></p>
+                    <div class="grid grid-cols-2 gap-3 pt-2 text-xs font-mono">
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-slate-400">DNS / Resolved IP</p>
+                            <p id="res-dns-ip" class="text-white font-bold mt-1 break-all"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-slate-400">Network Guard</p>
+                            <p id="res-ssrf-status" class="text-emerald-300 font-bold mt-1"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-slate-400">SSL Issuer</p>
+                            <p id="res-ssl-issuer" class="text-slate-200 font-bold mt-1 break-all"></p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <p class="text-slate-400">Cert Expiry</p>
+                            <p id="res-ssl-expiry" class="text-slate-200 font-bold mt-1 break-all"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Findings List -->
+            <div class="forensic-card p-6 space-y-3">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider">Risk Indicators</h3>
+                <div id="res-findings-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showError(msg) {
+            const box = document.getElementById('scan-error-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+        }
+        function clearError() {
+            const box = document.getElementById('scan-error-box');
+            box.textContent = '';
+            box.classList.add('hidden');
+        }
+
+        async function triggerUrlScan(sourceMode) {
+            clearError();
+            const inputEl = document.getElementById('url-input');
+            const statusEl = document.getElementById('url-status-text');
+            const btn = document.getElementById('btn-analyze-url');
+            const runProbe = document.getElementById('chk-live-probe').checked;
+            const urlVal = (inputEl.value || '').trim();
+
+            if (!urlVal) {
+                showError('Please enter a URL or upload a QR code image to decode.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+            statusEl.textContent = 'Scanning URL and checking SSL certificate...';
+
+            try {
+                const resp = await fetch('{{ url_for("url_qr.analyze") }}', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: urlVal, source: sourceMode, run_live_probe: runProbe })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.success) {
+                    showError(data.message || 'Analysis failed.');
+                    statusEl.textContent = 'Analysis error.';
+                    return;
+                }
+                renderReport(data.report);
+                statusEl.textContent = `Completed in ${data.report.elapsed_ms} ms.`;
+            } catch (err) {
+                showError('Network error while contacting PhishGuard analyzer.');
+                statusEl.textContent = 'Connection error.';
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
+
+        function setBadgeStyle(el, level) {
+            el.className = 'inline-flex items-center whitespace-nowrap px-3.5 py-1 rounded-full text-xs font-mono font-extrabold ';
+            if (level === 'HIGH RISK' || level === 'CRITICAL' || level === 'IMPERSONATION' || level === 'TYPOSQUATTING' || level === 'INVALID' || level === 'BLOCKED') {
+                el.className += 'bg-red-500/20 text-red-300 border border-red-500/40';
+            } else if (level === 'MEDIUM RISK' || level === 'MEDIUM' || level === 'UNKNOWN' || level === 'SKIPPED') {
+                el.className += 'bg-amber-500/20 text-amber-200 border border-amber-500/40';
+            } else {
+                el.className += 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+            }
+        }
+
+        function renderReport(r) {
+            const sec = document.getElementById('url-result-section');
+            sec.classList.remove('hidden');
+
+            const vCard = document.getElementById('verdict-card');
+            vCard.classList.remove('border-l-red-500', 'border-l-amber-400', 'border-l-emerald-500', 'border-l-sky-400');
+            if (r.risk_level === 'HIGH RISK') vCard.classList.add('border-l-red-500');
+            else if (r.risk_level === 'MEDIUM RISK') vCard.classList.add('border-l-amber-400');
+            else vCard.classList.add('border-l-emerald-500');
+
+            const vBadge = document.getElementById('res-verdict-badge');
+            vBadge.textContent = r.risk_level;
+            setBadgeStyle(vBadge, r.risk_level);
+
+            document.getElementById('res-source-badge').textContent = r.source;
+            document.getElementById('res-latency-badge').textContent = `Latency: ${r.elapsed_ms} ms`;
+            document.getElementById('res-hostname').textContent = r.hostname;
+            document.getElementById('res-full-url').textContent = r.url;
+
+            const scoreEl = document.getElementById('res-score');
+            scoreEl.textContent = `${r.risk_score} / 100`;
+            scoreEl.className = 'text-3xl font-black ' + (
+                r.risk_level === 'HIGH RISK' ? 'text-red-400' :
+                r.risk_level === 'MEDIUM RISK' ? 'text-amber-300' : 'text-emerald-400'
+            );
+
+            // Typosquatting Card
+            const tBadge = document.getElementById('res-typo-badge');
+            tBadge.textContent = r.typosquatting.status;
+            setBadgeStyle(tBadge, r.typosquatting.status);
+            document.getElementById('res-typo-detail').textContent = r.typosquatting.detail;
+            document.getElementById('res-root-tld').textContent = `${r.root_domain} (${r.tld})`;
+            document.getElementById('res-brand-match').textContent = r.typosquatting.official_domain
+                ? `${r.typosquatting.official_domain} (dist=${r.typosquatting.edit_distance})`
+                : 'None';
+
+            // Live Probe Card
+            const sBadge = document.getElementById('res-ssl-badge');
+            sBadge.textContent = `SSL: ${r.live_probe.ssl_status}`;
+            setBadgeStyle(sBadge, r.live_probe.ssl_status);
+            document.getElementById('res-probe-detail').textContent = r.live_probe.detail;
+            document.getElementById('res-dns-ip').textContent = r.live_probe.resolved_ips.length
+                ? `${r.live_probe.dns_status} · ${r.live_probe.resolved_ips[0]}`
+                : r.live_probe.dns_status;
+            const ssrfEl = document.getElementById('res-ssrf-status');
+            ssrfEl.textContent = r.live_probe.ssrf_status;
+            ssrfEl.className = 'font-bold mt-1 ' + (r.live_probe.ssrf_status === 'BLOCKED_SSRF' ? 'text-red-400' : 'text-emerald-300');
+            document.getElementById('res-ssl-issuer').textContent = r.live_probe.ssl_issuer;
+            document.getElementById('res-ssl-expiry').textContent = r.live_probe.ssl_expiry;
+
+            // Findings List (XSS-safe textContent)
+            const listEl = document.getElementById('res-findings-list');
+            listEl.innerHTML = '';
+            r.findings.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-wrap items-start justify-between gap-3';
+
+                const left = document.createElement('div');
+                left.className = 'space-y-0.5';
+                const title = document.createElement('p');
+                title.className = 'text-sm font-bold text-white';
+                title.textContent = item.label;
+                const desc = document.createElement('p');
+                desc.className = 'text-xs text-slate-300';
+                desc.textContent = item.detail;
+                left.appendChild(title);
+                left.appendChild(desc);
+
+                const right = document.createElement('span');
+                right.textContent = `${item.severity} (${item.points})`;
+                setBadgeStyle(right, item.severity === 'HIGH' ? 'CRITICAL' : item.severity);
+
+                row.appendChild(left);
+                row.appendChild(right);
+                listEl.appendChild(row);
+            });
+
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Client-Side QR Code Decoding via jsQR (Zero image uploaded to server!)
+        function decodeQrFile(file) {
+            if (!file) return;
+            clearError();
+            const qrStatus = document.getElementById('qr-decode-status');
+            if (typeof jsQR === 'undefined') {
+                showError('jsQR library failed to load. Check internet connection or paste the URL manually.');
+                return;
+            }
+            qrStatus.textContent = `Decoding "${file.name}" locally in browser...`;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.getElementById('qr-canvas');
+                    const ctx = canvas.getContext('2d');
+                    // Downscale very large screenshots safely to keep decoding snappy
+                    const maxDim = 1200;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        const ratio = Math.min(maxDim / w, maxDim / h);
+                        w = Math.round(w * ratio);
+                        h = Math.round(h * ratio);
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const code = jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+
+                    if (code && code.data) {
+                        const extracted = code.data.trim();
+                        qrStatus.textContent = `Decoded locally: ${extracted.slice(0, 60)}${extracted.length > 60 ? '…' : ''}`;
+                        document.getElementById('url-input').value = extracted;
+                        triggerUrlScan('qr');
+                    } else {
+                        qrStatus.textContent = 'No QR code detected in image. Try a clearer crop.';
+                        showError('Could not detect a valid QR code in the selected image.');
+                    }
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Drag-and-drop QR support + Enter key on URL input
+        document.getElementById('url-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') triggerUrlScan('url');
+        });
+        const qrDz = document.getElementById('qr-drop-zone');
+        if (qrDz) {
+            ['dragenter', 'dragover'].forEach(ev => qrDz.addEventListener(ev, e => {
+                e.preventDefault();
+                qrDz.classList.add('drag-over');
+            }));
+            ['dragleave', 'drop'].forEach(ev => qrDz.addEventListener(ev, e => {
+                e.preventDefault();
+                qrDz.classList.remove('drag-over');
+            }));
+            qrDz.addEventListener('drop', e => {
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    decodeQrFile(e.dataTransfer.files[0]);
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>

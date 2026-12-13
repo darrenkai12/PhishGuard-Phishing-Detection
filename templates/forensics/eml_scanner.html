@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Forensics (.eml &amp; Batch) | PhishGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontSize: {
+                        'xs':   ['0.9375rem', { lineHeight: '1.4rem' }],   // 15px
+                        'sm':   ['1.0625rem', { lineHeight: '1.6rem' }],   // 17px
+                        'base': ['1.1875rem', { lineHeight: '1.75rem' }],  // 19px
+                        'lg':   ['1.3125rem', { lineHeight: '1.85rem' }],  // 21px
+                        'xl':   ['1.45rem',   { lineHeight: '2rem' }],     // 23px
+                        '2xl':  ['1.75rem',   { lineHeight: '2.25rem' }],  // 28px
+                        '3xl':  ['2.1rem',    { lineHeight: '2.5rem' }],   // 34px
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse at 16% 18%, rgba(99, 102, 241, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 84% 78%, rgba(14, 165, 233, 0.12) 0%, transparent 55%),
+                linear-gradient(160deg, #060812 0%, #0d1029 48%, #07091a 100%);
+            color: #e2e8f0;
+        }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .forensic-card {
+            background: linear-gradient(165deg, rgba(16, 20, 46, 0.88) 0%, rgba(10, 13, 30, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(99, 102, 241, 0.26);
+            border-radius: 1.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .drop-zone {
+            border: 2px dashed rgba(99, 102, 241, 0.5);
+            background: rgba(15, 23, 42, 0.6);
+            transition: all 0.25s ease;
+        }
+        .drop-zone:hover, .drop-zone.drag-over {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.09);
+        }
+        .text-\[10px\] { font-size: 13px !important; line-height: 1.25rem !important; }
+        .text-\[11px\] { font-size: 14px !important; line-height: 1.35rem !important; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_bg.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/light_theme.css') }}?v=20261128">
+</head>
+<body class="theme-materials min-h-screen antialiased flex flex-col relative">
+
+    {% include 'awareness/_bg_layer.html' %}
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-[#0f141f]/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 py-4 sticky top-0 z-40">
+        <div class="w-[96%] lg:w-[88%] max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="{{ '/admin' if user_role in ['admin', 'staff'] else '/dashboard' }}"
+                   class="back-dash-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-slate-200 hover:text-white transition"
+                   style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Back to Dashboard</span>
+                </a>
+                <span class="text-slate-700 hidden sm:inline">|</span>
+                <span class="text-xs font-mono text-sky-300 font-semibold tracking-wide hidden sm:inline">
+                    PhishGuard / Email Forensics
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-semibold text-slate-200">{{ user_name }}</p>
+                    <p class="text-[10px] font-mono text-slate-400 uppercase">{{ user_role }}</p>
+                </div>
+                <a href="/auth/profile" class="awareness-btn-secondary px-4 py-2 rounded-xl text-sm font-bold transition">
+                    Account
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-[97%] xl:w-[94%] max-w-[1520px] mx-auto px-2 sm:px-3 py-8 space-y-7 relative z-10">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="space-y-2">
+            {% for category, message in messages %}
+            <div class="px-5 py-3.5 rounded-xl text-sm font-semibold border
+                {% if category == 'danger' %}bg-red-950/70 border-red-500/40 text-red-200
+                {% elif category == 'warning' %}bg-amber-950/70 border-amber-500/40 text-amber-200
+                {% else %}bg-emerald-950/70 border-emerald-500/40 text-emerald-200{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Page Header -->
+        <section class="forensic-card p-6 sm:p-7 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+                EMAIL FORENSICS
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Email Forensics &amp; Batch Scanner
+            </h1>
+            <p class="text-sm text-slate-300 max-w-3xl">
+                Upload a single <span class="font-mono text-sky-300">.eml</span> file to inspect SPF/DKIM/DMARC headers and attachments, or upload multiple <span class="font-mono text-sky-300">.eml</span> / <span class="font-mono text-sky-300">.csv</span> files for batch scanning.
+            </p>
+        </section>
+
+        <!-- Unified Auto-Detect Upload Zone -->
+        <section class="forensic-card p-6 sm:p-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl font-bold text-white flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                    Upload Email Files (.eml / .csv)
+                </h2>
+                <span class="text-xs font-mono text-cyan-300 font-semibold">
+                    Max 10 MB total · Up to {{ max_batch_eml }} .eml or {{ max_batch_csv }} CSV rows
+                </span>
+            </div>
+
+            <form id="forensics-upload-form" action="{{ url_for('forensics.scan') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+                <label id="unified-drop-zone" for="upload_files" class="drop-zone rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer block">
+                    <svg class="w-12 h-12 text-indigo-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    <p class="text-base font-bold text-white">Drag &amp; drop .eml or .csv files here, or click to browse</p>
+                    <p id="selected-files-label" class="text-xs font-mono text-slate-300 mt-2">
+                        1 .eml for detailed forensics · Multiple .eml / .csv for batch scan
+                    </p>
+                    <input id="upload_files" name="upload_files" type="file" accept=".eml,.csv" multiple class="hidden"
+                           onchange="updateFileLabel(this.files)">
+                </label>
+
+                <div id="size-limit-warning" class="hidden px-4 py-3 rounded-xl text-sm font-semibold bg-red-950/75 border border-red-500/45 text-red-200"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <label class="inline-flex items-center gap-2.5 text-sm text-slate-300 cursor-pointer">
+                        <input type="checkbox" name="save_history" value="1" checked class="w-4 h-4 rounded border-slate-600 bg-slate-900 text-indigo-500">
+                        Save results to Detection History
+                    </label>
+                    <button type="submit" id="btn-run-forensics" class="btn-primary px-7 py-3 rounded-xl text-sm font-bold text-white transition shadow-lg hover:brightness-110"
+                            style="background: linear-gradient(135deg, #4338ca 0%, #2563eb 55%, #0284c7 100%);">
+                        Run Forensic Analysis
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===============================================================
+             OUTPUT A: DEEP SINGLE .EML FORENSIC REPORT
+        =============================================================== -->
+        {% if eml_report %}
+        <div id="forensic-report" class="space-y-6">
+            <!-- Verdict Summary Banner -->
+            <div class="forensic-card p-6 sm:p-7 border-l-4
+                {% if eml_report.final_level == 'HIGH RISK' %}border-l-red-500
+                {% elif eml_report.final_level == 'MEDIUM RISK' %}border-l-amber-400
+                {% else %}border-l-emerald-500{% endif %}">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide
+                                {% if eml_report.final_level == 'HIGH RISK' %}bg-red-500/20 text-red-300 border border-red-500/40
+                                {% elif eml_report.final_level == 'MEDIUM RISK' %}bg-amber-500/20 text-amber-200 border border-amber-500/40
+                                {% else %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/40{% endif %}">
+                                {{ eml_report.final_level }}
+                            </span>
+                            <span class="text-xs font-mono text-slate-300">File: {{ eml_report.filename }}</span>
+                            <span class="text-xs font-mono text-cyan-300 font-semibold">Latency: {{ eml_report.elapsed_ms }} ms</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">{{ eml_report.parsed.subject }}</h3>
+                        <p class="text-xs font-mono text-slate-300 break-all">
+                            From: <span class="text-white">{{ eml_report.parsed.from_raw }}</span>
+                            &nbsp;|&nbsp; Return-Path: <span class="text-amber-300">{{ eml_report.parsed.return_path_raw }}</span>
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="text-right">
+                            <p class="text-[11px] font-mono uppercase text-slate-400">Forensic Risk Score</p>
+                            <p class="text-3xl font-black
+                                {% if eml_report.final_level == 'HIGH RISK' %}text-red-400
+                                {% elif eml_report.final_level == 'MEDIUM RISK' %}text-amber-300
+                                {% else %}text-emerald-400{% endif %}">
+                                {{ eml_report.final_score }}<span class="text-base text-slate-400">/100</span>
+                            </p>
+                        </div>
+                        {% if saved_record_id %}
+                        <a href="{{ url_for('detection.view_result', record_id=saved_record_id) }}"
+                           class="px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                            Open Full Report / PDF →
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Score Breakdown Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-5 border-t border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+                        <p class="text-[11px] font-mono uppercase text-slate-400">Base 60-20-20 Score</p>
+                        <p class="text-xl font-extrabold text-white mt-1">{{ eml_report.ml_metrics.base_hybrid_score }} / 100</p>
+                        <p class="text-xs text-slate-400 mt-0.5">SVM Prob: {{ eml_report.ml_metrics.svm_prob_pct }}%</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+                        <p class="text-[11px] font-mono uppercase text-slate-400">Header Auth Penalty</p>
+                        <p class="text-xl font-extrabold mt-1 {% if eml_report.authentication.auth_penalty > 0 %}text-red-400{% else %}text-emerald-400{% endif %}">
+                            +{{ eml_report.authentication.auth_penalty }} pts
+                        </p>
+                        <p class="text-xs text-slate-400 mt-0.5">Status: {{ eml_report.authentication.overall_status }}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+                        <p class="text-[11px] font-mono uppercase text-slate-400">Attachment Penalty</p>
+                        <p class="text-xl font-extrabold mt-1 {% if eml_report.attachment_penalty > 0 %}text-red-400{% else %}text-emerald-400{% endif %}">
+                            +{{ eml_report.attachment_penalty }} pts
+                        </p>
+                        <p class="text-xs text-slate-400 mt-0.5">{{ eml_report.attachments|length }} attachment(s)</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800">
+                        <p class="text-[11px] font-mono uppercase text-slate-400">SMTP Received Hops</p>
+                        <p class="text-xl font-extrabold text-sky-300 mt-1">{{ eml_report.parsed.received_count }} hop(s)</p>
+                        <p class="text-xs text-slate-400 mt-0.5 truncate" title="{{ eml_report.parsed.reply_to_raw }}">Reply-To: {{ eml_report.parsed.reply_to_raw }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual-Layer Email Authentication Forensics -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="forensic-card p-6 sm:p-7 space-y-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-amber-300 font-bold">Header Metadata</span>
+                        <h3 class="text-lg font-bold text-white mt-1">SPF / DKIM / DMARC Results</h3>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Parsed from <span class="font-mono text-sky-300">Authentication-Results</span> and <span class="font-mono text-sky-300">Received-SPF</span> headers.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        {% for proto, val in [('SPF', eml_report.authentication.header_reported.spf), ('DKIM', eml_report.authentication.header_reported.dkim), ('DMARC', eml_report.authentication.header_reported.dmarc)] %}
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
+                            <p class="text-sm font-mono font-bold text-slate-300">{{ proto }}</p>
+                            <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-extrabold font-mono
+                                {% if val == 'PASS' %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30
+                                {% elif val in ['FAIL', 'SOFTFAIL'] %}bg-red-500/20 text-red-300 border border-red-500/30
+                                {% else %}bg-slate-700/50 text-slate-300 border border-slate-600{% endif %}">
+                                {{ val }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <p class="text-[11px] font-mono uppercase text-slate-400 mb-1.5">Raw Authentication Header</p>
+                        <p class="text-xs font-mono text-slate-300 break-all leading-relaxed">{{ eml_report.authentication.header_reported.raw_header }}</p>
+                    </div>
+                </div>
+
+                <div class="forensic-card p-6 sm:p-7 space-y-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-sky-400 font-bold">Domain Verification</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Sender Alignment &amp; Spoofing Checks</h3>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Cross-checks sender domains, DKIM signatures, and header consistency.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        {% for chk in eml_report.authentication.independent_checks %}
+                        <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-bold text-white">{{ chk.name }}</p>
+                                <p class="text-xs text-slate-300 mt-1">{{ chk.detail }}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-extrabold flex-shrink-0
+                                {% if chk.status == 'PASS' %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30
+                                {% elif chk.status == 'FAIL' %}bg-red-500/20 text-red-300 border border-red-500/30
+                                {% else %}bg-amber-500/20 text-amber-200 border border-amber-500/30{% endif %}">
+                                {{ chk.status }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Layer Attachment Scanner Results -->
+            <div class="forensic-card p-6 sm:p-7 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-purple-300 font-bold">Attachment Inspection</span>
+                        <h3 class="text-lg font-bold text-white mt-0.5">Attachments &amp; File Integrity</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-300">{{ eml_report.attachments|length }} Attachment(s) Detected</span>
+                </div>
+
+                {% if eml_report.attachments %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="text-xs font-mono uppercase text-slate-400 border-b border-slate-800">
+                                <th class="py-3 pr-3">Filename &amp; Size</th>
+                                <th class="py-3 px-3">Declared MIME</th>
+                                <th class="py-3 px-3">True Magic Bytes</th>
+                                <th class="py-3 px-3">SHA-256 Fingerprint</th>
+                                <th class="py-3 px-3">Forensic Findings</th>
+                                <th class="py-3 pl-3 text-right">Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80">
+                            {% for att in eml_report.attachments %}
+                            <tr class="hover:bg-slate-900/50">
+                                <td class="py-3.5 pr-3">
+                                    <p class="font-bold text-white font-mono">{{ att.filename }}</p>
+                                    <p class="text-xs text-slate-400">{{ att.size_kb }} KB ({{ att.size_bytes }} B)</p>
+                                </td>
+                                <td class="py-3.5 px-3 font-mono text-xs text-slate-300">{{ att.mime_type }}</td>
+                                <td class="py-3.5 px-3">
+                                    <span class="font-mono text-xs {% if att.magic_mismatch %}text-red-300 font-bold{% else %}text-sky-300{% endif %}">
+                                        {{ att.magic_signature }}
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-3 font-mono text-xs text-slate-400" title="{{ att.sha256 }}">
+                                    {{ att.sha256[:14] }}…{{ att.sha256[-8:] }}
+                                </td>
+                                <td class="py-3.5 px-3 text-xs">
+                                    <ul class="space-y-1">
+                                        {% for flg in att.flags %}
+                                        <li class="{% if att.severity in ['CRITICAL', 'HIGH'] %}text-red-200{% else %}text-slate-300{% endif %}">• {{ flg }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td class="py-3.5 pl-3 text-right">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono font-extrabold
+                                        {% if att.severity == 'CRITICAL' %}bg-red-600/30 text-red-200 border border-red-500/50
+                                        {% elif att.severity == 'HIGH' %}bg-orange-500/25 text-orange-200 border border-orange-500/40
+                                        {% elif att.severity == 'MEDIUM' %}bg-amber-500/20 text-amber-200 border border-amber-500/30
+                                        {% else %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30{% endif %}">
+                                        {{ att.severity }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-sm text-slate-400">No MIME attachments found in this .eml email.</p>
+                {% endif %}
+            </div>
+
+            <!-- Extracted Body Preview -->
+            <div class="forensic-card p-6 sm:p-7 space-y-3">
+                <h3 class="text-base font-bold text-white uppercase tracking-wider">Extracted Email Body Preview</h3>
+                <pre class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono text-slate-200 whitespace-pre-wrap break-words leading-relaxed">{{ eml_report.parsed.body_preview }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ===============================================================
+             OUTPUT B: BATCH TRIAGE REPORT (MULTI .EML / .CSV / MIXED)
+        =============================================================== -->
+        {% if batch_report %}
+        <div id="batch-report" class="forensic-card p-6 sm:p-7 space-y-6">
+            <div>
+                <h3 class="text-xl font-bold text-white">Batch Triage Report — {{ batch_report.source_label }}</h3>
+                <p class="text-xs font-mono text-slate-300 mt-1">
+                    Mode: {{ batch_report.mode }} · Total Time: {{ batch_report.elapsed_ms }} ms
+                    {% if batch_report.truncated %}· <span class="text-amber-300">Showing first {{ batch_report.max_cap }} items</span>{% endif %}
+                </p>
+            </div>
+
+            <!-- Batch KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+                    <p class="text-[11px] font-mono uppercase text-slate-400">Total Scanned</p>
+                    <p class="text-2xl font-black text-white mt-1">{{ batch_report.total }}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/30">
+                    <p class="text-[11px] font-mono uppercase text-red-300">High Risk</p>
+                    <p class="text-2xl font-black text-red-400 mt-1">{{ batch_report.high_count }}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-amber-950/40 border border-amber-500/30">
+                    <p class="text-[11px] font-mono uppercase text-amber-300">Medium Risk</p>
+                    <p class="text-2xl font-black text-amber-300 mt-1">{{ batch_report.medium_count }}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
+                    <p class="text-[11px] font-mono uppercase text-emerald-300">Low Risk (Safe)</p>
+                    <p class="text-2xl font-black text-emerald-400 mt-1">{{ batch_report.low_count }}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-purple-950/40 border border-purple-500/30">
+                    <p class="text-[11px] font-mono uppercase text-purple-300">Flagged Attachments</p>
+                    <p class="text-2xl font-black text-purple-300 mt-1">{{ batch_report.attachments_flagged }}</p>
+                </div>
+            </div>
+
+            <!-- Batch Table (Compact 6-column layout — fits standard laptop screens without horizontal scroll) -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm table-auto">
+                    <thead>
+                        <tr class="text-xs font-mono uppercase text-slate-400 border-b border-slate-800">
+                            <th class="py-3 pr-2.5">Email &amp; Source</th>
+                            <th class="py-3 px-2 text-center whitespace-nowrap">Auth / Att.</th>
+                            <th class="py-3 px-2.5">Key Findings</th>
+                            <th class="py-3 px-2 text-center whitespace-nowrap">Score</th>
+                            <th class="py-3 px-2 text-center whitespace-nowrap">Verdict</th>
+                            <th class="py-3 pl-2 text-center whitespace-nowrap">Report</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80">
+                        {% for row in batch_report.rows %}
+                        <tr class="hover:bg-slate-900/50 transition-colors">
+                            <td class="py-3 pr-2.5 text-xs max-w-[260px]">
+                                <p class="text-white font-semibold break-words leading-snug">{{ row.subject }}</p>
+                                <p class="font-mono text-slate-400 mt-0.5 break-all">{{ row.sender }}</p>
+                                <p class="font-mono text-[11px] text-sky-400/90 mt-1 break-all">{{ row.item_label }}</p>
+                            </td>
+                            <td class="py-3 px-2 text-center font-mono text-xs whitespace-nowrap">
+                                <div class="{% if row.auth_status == 'FAIL' %}text-red-400 font-bold{% elif row.auth_status == 'PASS' %}text-emerald-400 font-bold{% else %}text-slate-400{% endif %}">
+                                    {{ row.auth_status }}
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">
+                                    {{ row.attachments_count }} att.{% if row.attachments_flagged > 0 %} <span class="text-red-400 font-bold">({{ row.attachments_flagged }}!)</span>{% endif %}
+                                </div>
+                            </td>
+                            <td class="py-3 px-2.5 text-xs max-w-[240px]">
+                                <ul class="space-y-0.5">
+                                    {% for note in row.error_notes %}
+                                    <li class="break-words {% if row.final_level == 'HIGH RISK' %}text-red-200{% elif row.final_level == 'MEDIUM RISK' %}text-amber-200{% else %}text-slate-300{% endif %}">• {{ note }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td class="py-3 px-2 text-center font-mono font-bold text-white text-xs whitespace-nowrap">{{ row.final_score }}/100</td>
+                            <td class="py-3 px-2 text-center whitespace-nowrap">
+                                <span class="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-mono font-extrabold
+                                    {% if row.final_level == 'HIGH RISK' %}bg-red-500/20 text-red-300 border border-red-500/35
+                                    {% elif row.final_level == 'MEDIUM RISK' %}bg-amber-500/20 text-amber-200 border border-amber-500/35
+                                    {% elif row.final_level == 'LOW RISK' %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/35
+                                    {% else %}bg-slate-700 text-slate-300{% endif %}">
+                                    {{ row.final_level }}
+                                </span>
+                            </td>
+                            <td class="py-3 pl-2 text-center whitespace-nowrap">
+                                {% if row.record_id %}
+                                <a href="{{ url_for('detection.view_result', record_id=row.record_id) }}"
+                                   class="inspect-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-sky-200 hover:text-white bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/45 hover:border-sky-300/75 transition-all">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    <span>Inspect</span>
+                                </a>
+                                {% else %}
+                                <span class="text-xs text-slate-500 font-mono">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <script>
+        const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+        const MAX_SINGLE_EML_BYTES = 5 * 1024 * 1024;
+
+        function updateFileLabel(fileList) {
+            const lbl = document.getElementById('selected-files-label');
+            const warn = document.getElementById('size-limit-warning');
+            const btn = document.getElementById('btn-run-forensics');
+            if (!lbl) return;
+            if (!fileList || fileList.length === 0) {
+                lbl.textContent = '1 .eml → Deep Forensics Report  |  Multiple .eml or .csv (or both) → Batch Triage Report';
+                if (warn) warn.classList.add('hidden');
+                if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+                return;
+            }
+            const files = Array.from(fileList);
+            const names = files.map(f => f.name);
+            const totalBytes = files.reduce((acc, f) => acc + (f.size || 0), 0);
+            const totalMB = (totalBytes / (1024 * 1024)).toFixed(2);
+            const oversizedEml = files.find(f => f.name.toLowerCase().endsWith('.eml') && f.size > MAX_SINGLE_EML_BYTES);
+
+            const modeHint = (names.length === 1 && names[0].toLowerCase().endsWith('.eml'))
+                ? 'Single Deep Forensics Mode'
+                : 'Batch Triage Mode';
+            lbl.textContent = `[${modeHint}] ${names.length} file(s) (${totalMB} MB): ` + names.slice(0, 4).join(', ') + (names.length > 4 ? ` (+${names.length - 4} more)` : '');
+
+            if (totalBytes > MAX_TOTAL_BYTES) {
+                if (warn) {
+                    warn.textContent = `Total selected size (${totalMB} MB) exceeds the 10 MB upload limit. Please remove some files.`;
+                    warn.classList.remove('hidden');
+                }
+                if (btn) { btn.disabled = true; btn.style.opacity = '0.45'; }
+            } else if (oversizedEml) {
+                if (warn) {
+                    warn.textContent = `"${oversizedEml.name}" exceeds the 5 MB limit per single .eml file.`;
+                    warn.classList.remove('hidden');
+                }
+                if (btn) { btn.disabled = true; btn.style.opacity = '0.45'; }
+            } else {
+                if (warn) warn.classList.add('hidden');
+                if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+            }
+        }
+
+        const dz = document.getElementById('unified-drop-zone');
+        const fi = document.getElementById('upload_files');
+        if (dz && fi) {
+            ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault();
+                dz.classList.add('drag-over');
+            }));
+            ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault();
+                dz.classList.remove('drag-over');
+            }));
+            dz.addEventListener('drop', e => {
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    fi.files = e.dataTransfer.files;
+                    updateFileLabel(e.dataTransfer.files);
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const target = document.getElementById('forensic-report') || document.getElementById('batch-report');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/theme_toggle.js') }}"></script>
+</body>
+</html>
